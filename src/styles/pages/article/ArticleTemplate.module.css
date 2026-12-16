@@ -1,0 +1,232 @@
+/*
+ * Общий шаблон статьи (по образцу «Глубоководные виверны»).
+ * Цвет фона задаётся для каждой статьи через --article-bg.
+ */
+.page {
+    --article-bg: #0f2440;
+    background-color: var(--article-bg);
+}
+
+/* ==== Шапка: обложка + заголовок + вступление ==== */
+/* Обложка на всю ширину, заголовок опускается на её нижнюю (тёмную) часть */
+.content.contentOnCover {
+    background-size: 100% auto;
+    background-position: top center;
+    background-repeat: no-repeat;
+    padding-top: clamp(180px, 34vw, 640px);
+}
+
+/* Пока нет картинки обложки — серая заглушка */
+.heroPlaceholder {
+    width: 100%;
+    height: clamp(220px, 30vw, 460px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.45);
+    font-family: 'Spectral', serif;
+    font-size: 16px;
+}
+
+.content,
+.main {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--grid-gutter);
+    width: 100%;
+    max-width: 100%;
+    padding: 0 var(--grid-margin) var(--gapx2);
+    box-sizing: border-box;
+}
+
+.content {
+    padding-top: var(--gapx2);
+}
+
+.alignCenterText {
+    grid-column: 3 / 11;
+    text-align: center;
+}
+
+.alignJustifiedText {
+    grid-column: 3 / 11;
+    text-align: justify;
+}
+
+/* Заголовок статьи — как «World of Sea Reminiscence» на главной */
+.alignCenterText .articleTitle {
+    color: #9dcbff;
+    text-shadow: 0 0 30px #0033ff;
+}
+
+.subheading {
+    grid-column: 3 / 11;
+    margin-top: var(--gapHalf);
+}
+
+.halfContainer {
+    grid-column: 3 / 11;
+    display: flex;
+    flex-direction: column;
+    max-width: 520px;
+    gap: var(--gapHalf);
+    justify-self: center;
+}
+
+/* Список (например, стадии взросления) */
+.list {
+    grid-column: 3 / 11;
+    list-style: none;
+    margin: 0;
+    padding: var(--gapHalf) 0 var(--gapHalf) 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Будущая ссылка на другую статью: выделена цветом, пока не кликабельна */
+.futureLink {
+    color: #92c5ff;
+}
+
+/* ==== Картинки ==== */
+.image {
+    grid-column: 2 / 12;
+    width: 100%;
+    padding-top: var(--gapHalf);
+}
+
+/* Серая заглушка вместо картинки */
+.placeholder {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.45);
+    font-family: 'Spectral', serif;
+    font-size: 16px;
+    text-align: center;
+    box-sizing: border-box;
+    padding: var(--gapHalf);
+}
+
+.imagePlaceholder {
+    grid-column: 2 / 12;
+    aspect-ratio: 16 / 9;
+    margin-top: var(--gapHalf);
+}
+
+/* ==== Две картинки рядом, под каждой — заголовок и подпись ==== */
+.pair {
+    grid-column: 2 / 12;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gapx2);
+    margin: var(--gap) 0;
+}
+
+.pairItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gapHalf);
+    text-align: center;
+}
+
+.pairItem .placeholder {
+    aspect-ratio: 16 / 11;
+    margin-bottom: var(--gapHalf);
+}
+
+.pairText {
+    max-width: 440px;
+}
+
+/* ==== Картинка с переключателем (вкладки под картинкой) ==== */
+.switcher {
+    grid-column: 2 / 12;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gap);
+    margin: var(--gap) 0;
+}
+
+.switcher .placeholder,
+.switcher .image {
+    aspect-ratio: 2000 / 1238; /* как у картинок скелета и мышц — при переключении ничего не прыгает */
+    box-shadow: 16px 16px 0 rgba(255, 255, 255, 0.18);
+    padding-top: 0;
+    object-fit: contain;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--gapx2);
+}
+
+.tab {
+    all: unset;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.tab:hover {
+    opacity: 0.8;
+}
+
+.tab:focus-visible {
+    outline: 2px solid #92c5ff;
+    outline-offset: 4px;
+}
+
+/* Лёгкий градиент в конце статьи: последний абзац и кнопка уже на нём,
+   ниже кнопки фон плавно светлеет к нижнему бару */
+.pageWithGlow {
+    background-image: linear-gradient(to bottom, transparent calc(100% - 760px), var(--end-glow));
+}
+
+.endGlowSpace {
+    height: 220px;
+}
+
+.buttonWrapper {
+    grid-column: 3 / 11;
+    display: flex;
+    justify-content: center;
+    padding: var(--gap) 0 var(--gapx2);
+}
+
+@media (max-width: 768px) {
+    .content,
+    .main {
+        grid-template-columns: 1fr;
+        padding-left: var(--non-work-zone);
+        padding-right: var(--non-work-zone);
+    }
+
+    .alignCenterText,
+    .alignJustifiedText,
+    .subheading,
+    .list,
+    .halfContainer,
+    .image,
+    .imagePlaceholder,
+    .pair,
+    .switcher,
+    .buttonWrapper {
+        grid-column: 1 / -1;
+    }
+
+    .pair {
+        grid-template-columns: 1fr;
+    }
+
+    .tabs {
+        gap: var(--gap);
+    }
+}

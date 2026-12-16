@@ -18,7 +18,7 @@ export default function ArticlesPageMobile() {
             <div className={styles.header}>
                 <div className={styles.headerGrid}>
                     <div className={styles.headerTextColumn}>
-                        <Text variant={'h1'} children={isRu ? 'БОЛЬШЕ О МИРЕ' : 'MORE ABOUT THE WORLD'} className={styles.mainTitle} />
+                        <Text variant={'h1'} children={isRu ? 'Больше о мире' : 'More about the World'} className={styles.mainTitle} />
                         <Text variant={'body'} className={styles.intro}>
                             {isRu
                                 ? 'За пределами комикса мир Морской Реминисценции живёт своей насыщенной жизнью. В статьях вы найдете рассказы о вивернах, их анатомии, культуре, подводных кланах и многом другом, вместе с яркими иллюстрациями!'
@@ -76,7 +76,7 @@ export default function ArticlesPageMobile() {
             <div className={styles.footer}>
                 <div className={styles.headerGrid}>
                     <div className={styles.headerTextColumn}>
-                        <Text variant={'h2'} className={styles.ctaTitle}>
+                        <Text variant={'h1'} className={styles.ctaTitle}>
                             {isRu ? 'Ускорьте выход статей' : 'Help speed up new articles'}
                         </Text>
                         <Text variant={'body'} className={styles.ctaSub}>

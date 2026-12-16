@@ -4,14 +4,13 @@ import styles from '../../../../styles/pages/landing/LandingMobile.module.css';
 import Text from '../../../common/Text.jsx';
 import Button from '../../../common/Button.jsx';
 import { useLocale } from '../../../../context/LocaleContext.jsx';
-import { landingMobileTranslations, landingTranslations } from '../../../../locales/landing.js';
+import { landingMobileTranslations } from '../../../../locales/landing.js';
 import { landingMobileAssets } from '../../../../content/landing.mobile.assets.js';
 
 export default function LandingMobile() {
     const navigate = useNavigate();
     const { isRu, localizePath } = useLocale();
     const m = landingMobileTranslations[isRu ? 'ru' : 'en'];
-    const footerT = landingTranslations[isRu ? 'ru' : 'en'];
     const assets = landingMobileAssets;
 
     const altumarTitleRef = useRef(null);
@@ -20,20 +19,20 @@ export default function LandingMobile() {
         if (!el) {
             return;
         }
-        const raw = getComputedStyle(document.documentElement).getPropertyValue('--header-height').trim();
-        const headerPx = Number.parseFloat(raw);
-        const offset = Number.isFinite(headerPx) ? headerPx : 64;
-        const top = el.getBoundingClientRect().top + window.scrollY - offset;
+        // Центрируем весь блок «The Story of Altumar» в видимой области под фиксированным хедером
+        const section = el.closest('section') ?? el;
+        const headerEl = document.querySelector('header');
+        const headerPx = headerEl ? headerEl.getBoundingClientRect().height : 64;
+        const rect = section.getBoundingClientRect();
+        const visible = window.innerHeight - headerPx;
+        const centerShift = Math.max(0, (visible - rect.height) / 2);
+        const top = rect.top + window.scrollY - headerPx - centerShift;
         window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }, []);
 
     const openComic = useCallback(() => {
-        if (isRu) {
-            window.open('https://t.me/ZhurzhArt/30', '_blank', 'noopener,noreferrer');
-        } else {
-            window.open('https://www.patreon.com/collection/39648', '_blank', 'noopener,noreferrer');
-        }
-    }, [isRu]);
+        navigate(localizePath('/comic/archive'));
+    }, [navigate, localizePath]);
 
     const goArticles = useCallback(() => {
         if (isRu) {
@@ -52,10 +51,7 @@ export default function LandingMobile() {
     }, [isRu]);
 
     const articlesPath = localizePath('/articles');
-    const patreonReadComic = 'https://www.patreon.com/collection/39648';
     const patreonArticlesWorlds = 'https://www.patreon.com/collection/783458?view=expanded';
-    const patreonLore = 'https://www.patreon.com/collection/98091';
-    const patreonAdopt = 'https://www.patreon.com/collection/784035?view=expanded';
     const isEn = !isRu;
 
     return (
@@ -204,70 +200,6 @@ export default function LandingMobile() {
                     </div>
                 </section>
 
-                <footer className={styles.footerMenu}>
-                    <div className={styles.footerColumns}>
-                        <div className={styles.footerCol}>
-                            <Text variant="h3" className={styles.footerTitle}>
-                                MAIN
-                            </Text>
-                            <a
-                                href={patreonReadComic}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={styles.footerLink}
-                            >
-                                <Text variant="body" color="#9599C3" style={{ fontSize: '14px' }}>
-                                    Read the Comic
-                                </Text>
-                            </a>
-                        </div>
-
-                        <div className={styles.footerCol}>
-                            <Text variant="h3" className={styles.footerTitle}>
-                                ABOUT THE WORLD
-                            </Text>
-                            <a
-                                href={patreonArticlesWorlds}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={styles.footerLink}
-                            >
-                                <Text variant="body" color="#9599C3" style={{ fontSize: '14px' }}>
-                                    Articles
-                                </Text>
-                            </a>
-                            <a
-                                href={patreonLore}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={styles.footerLink}
-                            >
-                                <Text variant="body" color="#9599C3" style={{ fontSize: '14px' }}>
-                                    Lore
-                                </Text>
-                            </a>
-                            <a
-                                href={patreonAdopt}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={styles.footerLink}
-                            >
-                                <Text variant="body" color="#9599C3" style={{ fontSize: '14px' }}>
-                                    Adopt
-                                </Text>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div className={styles.footerBottom}>
-                        <Text variant="sign" className={styles.footerCopy}>
-                            {footerT.copyright}
-                        </Text>
-                        <Text variant="sign" className={styles.footerMeta}>
-                            {isRu ? 'Политика конфиденциальности | Условия использования' : 'Privacy Policy | Terms of Use'}
-                        </Text>
-                    </div>
-                </footer>
             </main>
         </div>
     );

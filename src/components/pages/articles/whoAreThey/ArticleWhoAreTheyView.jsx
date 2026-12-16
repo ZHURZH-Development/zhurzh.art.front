@@ -1,119 +1,98 @@
+import { Fragment } from 'react';
 import Text from '../../../common/Text.jsx';
 import Button from '../../../common/Button.jsx';
+import { useNavigate } from 'react-router-dom';
+import { useLocale } from '../../../../context/LocaleContext.jsx';
+import { whoAreThey } from '../../../../content/articles/whoAreThey.js';
 
 export default function ArticleWhoAreTheyView({ styles, getImage }) {
+    const navigate = useNavigate();
+    const { localizePath, isRu } = useLocale();
+    // Текст статьи: русский всегда есть; английский — там, где уже переведён (иначе показываем русский)
+    const tr = (key) => (isRu ? whoAreThey.ru[key] : whoAreThey.en[key] ?? whoAreThey.ru[key]);
+    // [[текст]] в тексте статьи — будущая ссылка на другую статью: пока только выделяем цветом
+    const withLinks = (text) =>
+        text.split(/(\[\[[^\]]+\]\])/).map((part, i) =>
+            part.startsWith('[[') ? (
+                <span key={i} className={styles.futureLink}>{part.slice(2, -2)}</span>
+            ) : (
+                part
+            )
+        );
+    const paragraph = (key) => (
+        <Text key={key} indent={28} color={'#DADCED'} className={styles.alignJustifiedText}>
+            {withLinks(tr(key))}
+        </Text>
+    );
+    const divider = <Text color={'#E6C196'} children={'· ✦ · ✦ · ✦ ·'} className={styles.alignCenterText}/>;
+
+    // Разделы статьи: заголовок, абзацы и после какого абзаца стоит картинка
+    const sections = [
+        { title: 'appearanceTitle', paragraphs: ['appearance1', 'appearance2', 'appearance3', 'appearance4'], imageAfter: 1, image: 2 },
+        { title: 'habitatTitle', paragraphs: ['habitat1', 'habitat2'], imageAfter: 0, image: 3 },
+        { title: 'societyTitle', paragraphs: ['society1', 'society2', 'society3', 'society4'], imageAfter: 1, image: 4 },
+        { title: 'relationsTitle', paragraphs: ['relations1', 'relations2', 'relations3', 'relations4'], imageAfter: 1, image: 5 },
+        { title: 'cultureTitle', paragraphs: ['culture1', 'culture2', 'culture3', 'culture4'], imageAfter: 1, image: 6 },
+    ];
+
     return (
         <>
             <div className={styles.container}>
                 <div className={styles.content}>
                     <div className={styles.alignCenterText}>
-                        <Text variant={'h1'} children={'КТО ТАКИЕ ВИВЕРНЫ?'}/>
+                        <Text variant={'h1'} className={styles.articleTitle} children={tr('title')}/>
                     </div>
                     <div className={styles.halfContainer}>
                         <div className={styles.alignCenterText}>
-                            <Text italic={true} color={'#E6C196'}
-                                  children={'Глубоководные виверны — загадочные существа, населяющие недра океана. Их история уходит в глубины веков, а их образ жизни тесно связан с водной стихией. Эти величественные создания обладают уникальными особенностями, которые делают их неотъемлемой частью подводного мира.'}/>
+                            <Text italic={true} color={'#E6C196'} children={tr('intro1')}/>
                         </div>
                     </div>
                 </div>
             </div>
             <div className={styles.wrap}>
                 <div className={styles.main}>
-                    <div className={styles.alignCenterText}>
-                        <Text variant={'h2'} children={'ХАРАКТЕРИСТИКА'}/>
-                    </div>
-                    <Text indent={28} color={'#BABCDB'} className={styles.alignJustifiedText}
-                          children={'Глубоководные виверны — это крупные рептилоидные существа, приспособленные к жизни в подводных глубинах. Их тела покрыты прочной чешуей различных оттенков синего, зеленого и бирюзового цветов, что позволяет им маскироваться в водной среде. Крылья виверн, хотя и не предназначены для полета в воздухе, служат мощными плавниками, дающими им невероятную скорость и маневренность под водой.'}/>
-                    <Text indent={28} color={'#BABCDB'} className={styles.alignJustifiedText}
-                          children={'Глаза виверн обладают способностью светиться в темноте, что помогает им ориентироваться в глубоководных пещерах и на больших глубинах, куда не проникает солнечный свет. Их зрение адаптировано к условиям низкой освещенности, позволяя различать мельчайшие детали даже в полной темноте.'}/>
+                    {divider}
+                    {paragraph('intro2')}
+                    {paragraph('intro3')}
+                    {paragraph('intro4')}
 
-                    <Text indent={28} color={'#BABCDB'} className={styles.alignJustifiedText}
-                          children={'Каждая виверна уникальна по своему внешнему виду. Различия проявляются в форме рогов, которые могут быть прямыми, изогнутыми или разветвленными, в размере и форме плавников на голове и шее, а также в общих пропорциях тела. Некоторые виверны имеют более массивное телосложение, другие — более изящное и обтекаемое, что отражает их специализацию и образ жизни.'}/>
-                    <img src={getImage(2)} className={styles.image}/>
-                    <Text indent={28} color={'#BABCDB'} className={styles.alignJustifiedText}
-                          children={'Рога виверн не только служат украшением, но и играют важную роль в их социальной коммуникации. Форма и размер рогов могут указывать на возраст, статус в общине и даже на принадлежность к определенному клану. Плавники на голове и шее, часто ярко окрашенные, используются для визуальной коммуникации и демонстрации эмоций.'}/>
+                    {sections.map((section) => (
+                        <Fragment key={section.title}>
+                            {divider}
+                            <div className={styles.alignCenterText}>
+                                <Text variant={'h2'} children={tr(section.title)}/>
+                            </div>
+                            {section.paragraphs.map((key, i) => (
+                                <Fragment key={key}>
+                                    {paragraph(key)}
+                                    {i === section.imageAfter && (
+                                        <img src={getImage(section.image)} alt="" className={styles.image}/>
+                                    )}
+                                </Fragment>
+                            ))}
+                        </Fragment>
+                    ))}
 
-                    <Text color={'#E6C196'} children={'· ✦ · ✦ · ✦ ·'} className={styles.alignCenterText}/>
+                    <img src={getImage(7)} alt="" className={styles.image}/>
 
-                    <div className={styles.alignCenterText}>
-                        <Text variant={'h2'} children={'СРЕДА ОБИТАНИЯ'}/>
-                    </div>
-                    <Text indent={28} color={'#BABCDB'} className={styles.alignJustifiedText}
-                          children={'Глубоководные виверны населяют обширные территории океана, от прибрежных вод до самых глубоких впадин. Они предпочитают селиться в местах, где есть естественные укрытия: подводные пещеры, коралловые рифы, скалистые образования и подводные каньоны. Территории обитания виверн часто отмечены природными ориентирами — коралловыми хребтами, подводными скалами или полями светящихся водорослей.'}/>
-                    <img src={getImage(3)} className={styles.image}/>
-                    <Text indent={28} color={'#BABCDB'} className={styles.alignJustifiedText}
-                          children={'Расположение общины напрямую влияет на образ жизни виверн. Те, кто живут рядом с полями светящихся водорослей, имеют постоянный источник питания и света. Общины, расположенные в глубоководных каньонах, развивают навыки навигации в темноте и охоты на глубинных существ. Среда определяет не только доступные ресурсы, но и специализации виверн внутри общины.'}/>
-
-                    <Text indent={28} color={'#BABCDB'} className={styles.alignJustifiedText}
-                          children={'Подводный мир, в котором обитают виверны, полон опасностей и чудес. Мощные течения, внезапные изменения температуры воды, миграции крупных хищников — все это требует от виверн постоянной бдительности и адаптации. Однако именно в этих условиях они развили свои уникальные способности и создали сложную социальную структуру.'}/>
-                    <img src={getImage(4)} className={styles.image}/>
-
-                    <Text color={'#E6C196'} children={'· ✦ · ✦ · ✦ ·'} className={styles.alignCenterText}/>
+                    {divider}
 
                     <div className={styles.alignCenterText}>
-                        <Text variant={'h2'} children={'ЖИЗНЬ ВИВЕРН'}/>
-                    </div>
-                    <Text indent={28} color={'#BABCDB'} className={styles.alignJustifiedText}
-                          children={'Жизнь виверн тесно связана с их общинами. Большинство из них живут в группах по 25-30 особей, хотя существуют и более мелкие общины. Внутри общины каждая виверна выполняет определенную роль, выбранную в соответствии с ее способностями и склонностями. Эта система позволяет общине эффективно выживать в суровых условиях подводного мира.'}/>
-                    <img src={getImage(5)} className={styles.image}/>
-                    <Text indent={28} color={'#BABCDB'} className={styles.alignJustifiedText}
-                          children={'Виверны строят свои жилища в подводных пещерах и скальных образованиях, создавая укрытия, защищенные от течений и хищников. Эти пещеры часто украшаются светящимися водорослями и кристаллами, создавая уникальную атмосферу. Внутри пещер виверны обустраивают гнезда для молодняка, хранилища для ресурсов и места для собраний общины.'}/>
-
-                    <Text indent={28} color={'#BABCDB'} className={styles.alignJustifiedText}
-                          children={'Повседневная жизнь виверн включает охоту, собирательство, строительство и поддержание жилищ, обучение молодняка и участие в ритуалах общины. Все эти виды деятельности распределены между различными кланами, что обеспечивает эффективное функционирование общины как единого организма.'}/>
-
-                    <Text color={'#E6C196'} children={'· ✦ · ✦ · ✦ ·'} className={styles.alignCenterText}/>
-
-                    <div className={styles.alignCenterText}>
-                        <Text variant={'h2'} children={'ОБЩЕНИЕ И ВЗАИМОДЕЙСТВИЕ'}/>
-                    </div>
-                    <Text indent={28} color={'#BABCDB'} className={styles.alignJustifiedText}
-                          children={'Виверны обладают развитой системой коммуникации, которая включает в себя визуальные сигналы, движения тела и, возможно, звуковые сигналы, адаптированные к водной среде. Они используют свои плавники, рога и положение тела для передачи информации друг другу. Эта система общения позволяет им координировать действия во время охоты, предупреждать об опасности и выражать эмоции.'}/>
-                    <img src={getImage(6)} className={styles.image}/>
-                    <Text indent={28} color={'#BABCDB'} className={styles.alignJustifiedText}
-                          children={'Взаимоотношения в общине строятся на взаимном уважении и поддержке. Виверны заботятся друг о друге, особенно о молодняке и старейшинах. Концепция дома и защиты играет важную роль в их мировоззрении — каждая виверна понимает, что ее благополучие зависит от благополучия всей общины. Эта взаимозависимость формирует основу их социальной структуры.'}/>
-
-                    <Text indent={28} color={'#BABCDB'} className={styles.alignJustifiedText}
-                          children={'Общение между вивернами не ограничивается только общиной. Водные вестники поддерживают связь между различными общинами, передавая новости, предупреждения и предложения об обмене ресурсами. Эта сеть коммуникации помогает вивернам выживать в условиях постоянно меняющегося подводного мира.'}/>
-
-                    <Text color={'#E6C196'} children={'· ✦ · ✦ · ✦ ·'} className={styles.alignCenterText}/>
-
-                    <Text indent={28} color={'#BABCDB'} className={styles.alignJustifiedText}
-                          children={'Глубоководные виверны — это не просто существа, населяющие океан. Они являются частью сложной экосистемы, где каждый элемент взаимосвязан. Их культура, традиции и образ жизни отражают тысячелетия адаптации к подводной среде. Понимание виверн — это понимание баланса между индивидуальностью и общностью, между силой и мудростью, между выживанием и процветанием.'}/>
-
-                    <Text color={'#E6C196'} children={'· ✦ · ✦ · ✦ ·'} className={styles.alignCenterText}/>
-
-                    <div className={styles.alignCenterText}>
-                        <Text variant={'h2'} children={'ИССЛЕДУЙТЕ МИР ВИВЕРН'}/>
+                        <Text variant={'h2'} children={tr('exploreTitle')}/>
                     </div>
                     <div className={styles.halfContainer}>
-                        <Text color={'#BABCDB'} className={styles.alignCenterText}
-                              children={'Узнайте больше о жизни, культуре и особенностях глубоководных виверн. Изучите их общины, кланы, традиции и многое другое в других статьях нашего проекта.'}/>
+                        <Text color={'#DADCED'} className={styles.alignCenterText}
+                              children={tr('exploreText')}/>
                     </div>
-                    <img src={getImage(7)} className={styles.image}/>
                     <div className={styles.buttonWrapper}>
-                        <Button 
-                            onClick={() => window.location.href = '/articles'}
-                            children={'КАТЕГОРИИ'}
+                        <Button
+                            onClick={() => navigate(localizePath('/articles'))}
+                            children={tr('categoriesButton')}
                         />
                     </div>
                 </div>
-            </div>
-
-            <div className={styles.footerWrapper}>
-                <div className={styles.footer}>
-                    <Text variant={'sign'} color={'#727272'} className={styles.alignJustifiedText} indent={28}
-                          children={'Глубоководные виверны являются закрытым авторским видом. С 1 июня 2023 года их приобретение возможно исключительно путём покупки концептуальных адоптов у правообладателя. Любые существа, созданные по инструкции «Морская Реминисценция» без участия автора, не признаются частью проекта.'}/>
-                    <Text variant={'sign'} color={'#727272'} className={styles.alignJustifiedText} indent={28}
-                          children={'Автор не претендует на исторические образы драконов и не рассматривает их в качестве своей интеллектуальной собственности. На настоящем сайте размещены исключительно оригинальные материалы, созданные в рамках проекта «Морская Реминисценция».'}/>
-                    <Text variant={'sign'} color={'#727272'} className={styles.alignJustifiedText} indent={28}
-                          children={'Все тексты, иллюстрации и иные объекты, размещённые на сайте, являются результатом интеллектуальной деятельности и охраняются авторским правом. Любое воспроизведение, распространение, модификация или использование материалов без письменного согласия автора, включая их использование для обучения нейросетей или создания производных работ, запрещено. Нарушение указанных условий влечёт ответственность в соответствии с действующим законодательством об авторском праве. Для получения разрешений и решения вопросов использования материалов просьба обращаться к автору проекта.'}/>
-                    <Text/>
-                </div>
-                <Text variant={'sign'} color={'#727272'} className={styles.alignCenterText}
-                      children={'© ZHURZH, «Морская Реминисценция», 2025.'}/>
-                <Text variant={'sign'} color={'#727272'} className={styles.alignCenterText}
-                      children={'Все права защещины'}/>
+                {/* Место под лёгким градиентом в конце статьи (сам градиент — фон .wrap) */}
+                <div className={styles.endGlowSpace} aria-hidden="true" />
             </div>
         </>
     )

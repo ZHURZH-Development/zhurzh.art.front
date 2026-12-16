@@ -9,9 +9,15 @@ import { LocaleProvider } from './context/LocaleContext.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import Header from './components/common/Header.jsx';
 import LandingPage from './components/pages/LandingPage.jsx';
+import Footer from './components/common/Footer.jsx';
+import ScrollToTop from './components/common/ScrollToTop.jsx';
 import ArticlesPage from './components/pages/ArticlesPage.jsx';
 import ArticleCommunity from './components/pages/articles/ArticleCommunity.jsx';
 import ArticleWhoAreThey from './components/pages/articles/ArticleWhoAreThey.jsx';
+import ArticlePhysiology from './components/pages/articles/ArticlePhysiology.jsx';
+import ArticleGrowth from './components/pages/articles/ArticleGrowth.jsx';
+import ComicPage from './components/pages/comic/ComicPage.jsx';
+import ComicArchive from './components/pages/comic/ComicArchive.jsx';
 import PageNotFound from './components/pages/PageNotFound.jsx';
 import CanonicalLink from './components/common/CanonicalLink.jsx';
 import LoginPage from './components/pages/account/LoginPage.jsx';
@@ -66,21 +72,32 @@ function AppRoutes() {
     return (
         <>
             <CanonicalLink />
+            <ScrollToTop />
             <Header />
             <Routes>
                 <Route path="/" element={<LandingPage />} />
                 <Route path="/articles" element={<ArticlesPage />} />
                 <Route path="/articles/community" element={<ArticleCommunity />} />
                 <Route path="/articles/whoAreThey" element={<ArticleWhoAreThey />} />
+                <Route path="/articles/physiology" element={<ArticlePhysiology />} />
+                <Route path="/articles/growth" element={<ArticleGrowth />} />
+                <Route path="/comic" element={<ComicArchive />} />
+                <Route path="/comic/archive" element={<ComicArchive />} />
+                <Route path="/comic/:page" element={<ComicPage />} />
                 {accountRoutes('')}
-                <Route path="/ru/" element={<Navigate to="/ru" replace />} />
                 <Route path="/ru" element={<LandingPage />} />
                 <Route path="/ru/articles" element={<ArticlesPage />} />
                 <Route path="/ru/articles/community" element={<ArticleCommunity />} />
                 <Route path="/ru/articles/whoAreThey" element={<ArticleWhoAreThey />} />
+                <Route path="/ru/articles/physiology" element={<ArticlePhysiology />} />
+                <Route path="/ru/articles/growth" element={<ArticleGrowth />} />
+                <Route path="/ru/comic" element={<ComicArchive />} />
+                <Route path="/ru/comic/archive" element={<ComicArchive />} />
+                <Route path="/ru/comic/:page" element={<ComicPage />} />
                 {accountRoutes('/ru')}
                 <Route path="*" element={<PageNotFound />} />
             </Routes>
+            <Footer />
         </>
     );
 }

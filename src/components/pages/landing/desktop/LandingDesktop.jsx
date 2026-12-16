@@ -14,10 +14,6 @@ export default function LandingDesktop() {
     const t = landingTranslations[isRu ? 'ru' : 'en'];
     const a = landingAssets;
     const tiles = landingMobileAssets;
-    const patreonReadComic = 'https://www.patreon.com/collection/39648';
-    const patreonArticlesWorlds = 'https://www.patreon.com/collection/783458?view=expanded';
-    const patreonLore = 'https://www.patreon.com/collection/98091';
-    const patreonAdopt = 'https://www.patreon.com/collection/784035?view=expanded';
 
     const altumarTitleRef = useRef(null);
     const articlesPath = localizePath('/articles');
@@ -27,20 +23,20 @@ export default function LandingDesktop() {
         if (!el) {
             return;
         }
-        const raw = getComputedStyle(document.documentElement).getPropertyValue('--header-height').trim();
-        const headerPx = Number.parseFloat(raw);
-        const offset = Number.isFinite(headerPx) ? headerPx : 64;
-        const top = el.getBoundingClientRect().top + window.scrollY - offset;
+        // Центрируем весь блок «The Story of Altumar» в видимой области под фиксированным хедером
+        const section = el.closest('section') ?? el;
+        const headerEl = document.querySelector('header');
+        const headerPx = headerEl ? headerEl.getBoundingClientRect().height : 64;
+        const rect = section.getBoundingClientRect();
+        const visible = window.innerHeight - headerPx;
+        const centerShift = Math.max(0, (visible - rect.height) / 2);
+        const top = rect.top + window.scrollY - headerPx - centerShift;
         window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }, []);
 
     const openComic = useCallback(() => {
-        if (isRu) {
-            navigate(localizePath('/comic'));
-        } else {
-            window.open('https://www.patreon.com/collection/39648', '_blank', 'noopener,noreferrer');
-        }
-    }, [isRu, navigate, localizePath]);
+        navigate(localizePath('/comic/archive'));
+    }, [navigate, localizePath]);
 
     const goArticles = useCallback(() => {
         if (isRu) {
@@ -211,70 +207,6 @@ export default function LandingDesktop() {
                 </div>
             </section>
 
-            <footer className={styles.desktopFooter}>
-                <div className={styles.desktopFooterColumns}>
-                    <div className={styles.desktopFooterCol}>
-                        <Text variant="h3" className={styles.desktopFooterTitle}>
-                            MAIN
-                        </Text>
-                        <a
-                            href={patreonReadComic}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={styles.desktopFooterLink}
-                        >
-                            <Text variant="body" color="#9599C3" style={{ fontSize: '14px' }}>
-                                Read the Comic
-                            </Text>
-                        </a>
-                    </div>
-
-                    <div className={styles.desktopFooterCol}>
-                        <Text variant="h3" className={styles.desktopFooterTitle}>
-                            ABOUT THE WORLD
-                        </Text>
-                        <a
-                            href={patreonArticlesWorlds}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={styles.desktopFooterLink}
-                        >
-                            <Text variant="body" color="#9599C3" style={{ fontSize: '14px' }}>
-                                Articles
-                            </Text>
-                        </a>
-                        <a
-                            href={patreonLore}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={styles.desktopFooterLink}
-                        >
-                            <Text variant="body" color="#9599C3" style={{ fontSize: '14px' }}>
-                                Lore
-                            </Text>
-                        </a>
-                        <a
-                            href={patreonAdopt}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={styles.desktopFooterLink}
-                        >
-                            <Text variant="body" color="#9599C3" style={{ fontSize: '14px' }}>
-                                Adopt
-                            </Text>
-                        </a>
-                    </div>
-                </div>
-
-                <div className={styles.desktopFooterBottom}>
-                    <Text variant="sign" className={styles.desktopFooterCopy}>
-                        {t.copyright}
-                    </Text>
-                    <Text variant="sign" className={styles.desktopFooterMeta}>
-                        Privacy Policy | Terms of Use
-                    </Text>
-                </div>
-            </footer>
         </div>
     );
 }

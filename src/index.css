@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400&display=swap');
 
 :root {
   --gold: #E6C196;
@@ -22,7 +21,11 @@
   
   /* Grid system: 12 columns */
   --grid-columns: 12;
-  --grid-margin: 75px;
+  /* «Слепая зона» по бокам. Минимум 75px; на широких экранах растёт так,
+     чтобы рабочая область (сетка) была не шире 1120px — текст не растягивается
+     на всю ширину, и глазам не приходится далеко бегать по строке. */
+  --grid-max-width: 1120px;
+  --grid-margin: max(75px, calc((100vw - var(--grid-max-width)) / 2));
   --grid-gutter: 20px;
 }
 
@@ -37,7 +40,7 @@
 *::before,
 *::after { box-sizing:border-box; margin:0; padding:0; }
 
-html, body { width:100%; height:100%; font-family:'Merriweather', serif; background-color: #0c0e2a; }
+html, body { width:100%; height:100%; font-family:'Spectral', serif; background-color: #0c0e2a; }
 
 /* Grid system container */
 .gridContainer {

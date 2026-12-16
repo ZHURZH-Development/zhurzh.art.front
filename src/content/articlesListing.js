@@ -7,9 +7,9 @@ const STORAGE = 'https://storage.yandexcloud.net/zhurzh/articles/main';
 export const articlesListing = [
     {
         id: 'whoAreThey',
-        titleEn: 'DEEP SEA WYVERNS',
+        titleEn: 'Deep Sea Wyverns',
         descriptionEn: 'General characteristics, appearance, lifestyle, and habitat.',
-        title: 'ГЛУБОКОВОДНЫЕ ВИВЕРНЫ',
+        title: 'Глубоководные виверны',
         description:
             'Общая характеристика, внешность, устройство жизни, обитание.',
         image: `${STORAGE}/who%20are%20they.png`,
@@ -21,9 +21,9 @@ export const articlesListing = [
     },
     {
         id: 'physiology',
-        titleEn: 'WYVERN PHYSIOLOGY',
+        titleEn: 'Wyvern Physiology',
         descriptionEn: 'Body structure, respiratory system, scale coloration, and diet.',
-        title: 'ФИЗИОЛОГИЯ ВИВЕРН',
+        title: 'Физиология виверн',
         description:
             'Строение тела, дыхательная система, органы чувств и психика.',
         image: `${STORAGE}/physiology.png`,
@@ -35,9 +35,9 @@ export const articlesListing = [
     },
     {
         id: 'reproduction',
-        titleEn: 'REPRODUCTION AND FAMILY',
+        titleEn: 'Reproduction and Family',
         descriptionEn: 'Finding a mate, nests, birth of offspring, upbringing, and hierarchies.',
-        title: 'РАЗМНОЖЕНИЕ И СЕМЬЯ',
+        title: 'Размножение и семья',
         description:
             'Поиск партнера, гнезда, рождение потомства, воспитание иерархий.',
         image: `${STORAGE}/reproductive.png`,
@@ -49,9 +49,9 @@ export const articlesListing = [
     },
     {
         id: 'names',
-        titleEn: 'THE ORIGIN OF WYVERN NAMES',
+        titleEn: 'The Origin of Wyvern Names',
         descriptionEn: 'How wyverns choose their names and what these names mean to them and their culture.',
-        title: 'ПРОИСХОЖДЕНИЕ ИМЕН ВИВЕРН',
+        title: 'Происхождение имен виверн',
         description:
             'Как виверны выбирают имя, и что оно значит для них и их культуры.',
         image: `${STORAGE}/names.png`,
@@ -63,9 +63,9 @@ export const articlesListing = [
     },
     {
         id: 'growth',
-        titleEn: 'GROWTH STAGES AND MATURITY',
+        titleEn: 'Growth Stages and Maturity',
         descriptionEn: 'How long wyverns live and what happens at each stage of their development.',
-        title: 'ЭТАПЫ РОСТА И ВЗРОСЛЕНИЕ',
+        title: 'Этапы роста и взросление',
         description:
             'сколько живут виверны и что происходит на этапах взросления.',
         image: `${STORAGE}/growth.png`,
@@ -77,9 +77,9 @@ export const articlesListing = [
     },
     {
         id: 'community',
-        titleEn: 'WYVERN COMMUNITY STRUCTURE',
+        titleEn: 'Wyvern Community Structure',
         descriptionEn: 'The structure of wyvern society, its laws, and the dialects of their world.',
-        title: 'УСТРОЙСТВО ОБЩИН ВИВЕРН',
+        title: 'Устройство общин виверн',
         description:
             'структура вивернового сообщества, законы и диалекты мира.',
         image: `${STORAGE}/communities.png`,
@@ -91,9 +91,9 @@ export const articlesListing = [
     },
     {
         id: 'oceanDangers',
-        titleEn: 'DANGERS OF THE OCEAN',
+        titleEn: 'Dangers of the Ocean',
         descriptionEn: '[IN DEVELOPMENT]',
-        title: 'ОПАСНОСТИ ОКЕАНА',
+        title: 'Опасности океана',
         description: '[В РАЗРАБОТКЕ]',
         image: `${STORAGE}/dangerous.png`,
         imageMobile: `${STORAGE}/dangerous.png`,
@@ -104,9 +104,9 @@ export const articlesListing = [
     },
     {
         id: 'virpulis',
-        titleEn: 'VARPULIS AND THE SECRET OF THE WYVERNS',
+        titleEn: 'Virpulis and the Secret of the Wyverns',
         descriptionEn: '[IN DEVELOPMENT]',
-        title: 'ВИРПУЛИС И СЕКРЕТ ВИВЕРН',
+        title: 'Вирпулис и секрет виверн',
         description: '[В РАЗРАБОТКЕ]',
         image: `${STORAGE}/virpulis.png`,
         imageMobile: `${STORAGE}/virpulis.png`,
