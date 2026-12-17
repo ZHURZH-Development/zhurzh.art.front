@@ -217,8 +217,8 @@ button.chapterHeader:focus-visible {
     width: 100%;
     max-width: 1120px;
     display: grid;
-    /* 10 страниц в ряд — удобно считать: 1–10, 11–20 … */
-    grid-template-columns: repeat(10, minmax(0, 1fr));
+    /* 8 страниц в ряд */
+    grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: 12px;
 }
 
