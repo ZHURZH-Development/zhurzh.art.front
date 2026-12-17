@@ -16,11 +16,12 @@ const TAB_COLOR = '#9599C3';
  *   { type: 'h2', key }                     — подзаголовок раздела
  *   { type: 'h3', key }                     — подзаголовок внутри раздела
  *   { type: 'divider' }                     — · ✦ · ✦ · ✦ ·
- *   { type: 'list', keys: [...] }           — список строк (например, стадии взросления)
+ *   { type: 'list', keys: [...], targets? } — список строк; targets — id заголовков h2, тогда это меню навигации
+ *   { type: 'h2', key, id? }                — id нужен, чтобы на заголовок можно было перейти из меню
  *   { type: 'quote', key }                  — итоговый абзац курсивом по центру
  *   { type: 'image', src?, label? }         — картинка (без src — серая заглушка)
  *   { type: 'pair', items: [{ src?, titleKey, textKey }, …] } — две картинки рядом с подписями
- *   { type: 'switcher', tabs: [{ src?, labelKey }, …] }        — картинка с вкладками-переключателями
+ *   { type: 'switcher', tabs: [{ src?, srcEn?, labelKey }, …] } — картинка с вкладками (srcEn — английская версия картинки)
  *   { type: 'explore' }                     — блок «Исследуйте мир виверн» + кнопка к статьям
  * content = { ru: {...}, en: {...} }; в тексте [[…]] — будущая ссылка (выделяется цветом).
  * Шапка: обложка (heroImage или заглушка), заголовок title и вступление intro1 курсивом.
@@ -55,7 +56,7 @@ export default function ArticleTemplate({ content, blocks, background, heroImage
                 );
             case 'h2':
                 return (
-                    <div key={i} className={styles.alignCenterText}>
+                    <div key={i} id={block.id} className={`${styles.alignCenterText} ${styles.anchor}`}>
                         <Text variant="h2">{tr(block.key)}</Text>
                     </div>
                 );
@@ -69,12 +70,33 @@ export default function ArticleTemplate({ content, blocks, background, heroImage
                 );
             case 'list':
                 return (
-                    <ul key={i} className={styles.list}>
-                        {block.keys.map((key) => (
-                            <li key={key}>
-                                <Text color={TEXT_COLOR}>{withLinks(tr(key))}</Text>
-                            </li>
-                        ))}
+                    <ul key={i} className={block.targets ? styles.navList : styles.list}>
+                        {block.keys.map((key, k) => {
+                            const target = block.targets?.[k];
+                            const text = target ? (
+                                <span>{tr(key)}</span>
+                            ) : (
+                                <Text italic color={ACCENT_COLOR}>{withLinks(tr(key))}</Text>
+                            );
+                            return (
+                                <li key={key}>
+                                    {target ? (
+                                        <a
+                                            href={`#${target}`}
+                                            className={styles.listLink}
+                                            onClick={(e) => {
+                                                e.preventDefault();
+                                                document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                            }}
+                                        >
+                                            {text}
+                                        </a>
+                                    ) : (
+                                        text
+                                    )}
+                                </li>
+                            );
+                        })}
                     </ul>
                 );
             case 'quote':
@@ -116,7 +138,7 @@ export default function ArticleTemplate({ content, blocks, background, heroImage
                     </div>
                 );
             case 'switcher':
-                return <Switcher key={i} tabs={block.tabs} tr={tr} placeholderLabel={placeholderLabel} />;
+                return <Switcher key={i} tabs={block.tabs} tr={tr} isRu={isRu} placeholderLabel={placeholderLabel} />;
             case 'explore':
                 return (
                     <Fragment key={i}>
@@ -181,13 +203,13 @@ export default function ArticleTemplate({ content, blocks, background, heroImage
 }
 
 /** Картинка с переключателем: вкладки под картинкой, активная выделена цветом */
-function Switcher({ tabs, tr, placeholderLabel }) {
+function Switcher({ tabs, tr, isRu, placeholderLabel }) {
     const [active, setActive] = useState(0);
     const current = tabs[active];
     return (
         <div className={styles.switcher}>
             {current.src ? (
-                <img src={current.src} alt={tr(current.labelKey)} className={styles.image} />
+                <img src={(!isRu && current.srcEn) || current.src} alt={tr(current.labelKey)} className={styles.image} />
             ) : (
                 <div className={styles.placeholder}>
                     {placeholderLabel}: {tr(current.labelKey)}

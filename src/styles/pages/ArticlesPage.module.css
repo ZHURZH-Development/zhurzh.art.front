@@ -11,6 +11,18 @@
     padding: 0;
     color: #fff;
     background-color: #0c0e2a;
+    /* Сверху — та же картинка с затемнением, что на странице комикса (--page-bg).
+       Внизу — градиент в конце страницы: блок «Help speed up» уже на нём. */
+    background-image:
+        linear-gradient(to bottom, transparent calc(100% - 760px), #373e70),
+        linear-gradient(to bottom, rgba(12, 14, 42, 0.55), rgba(12, 14, 42, 0.92) 70%, #0c0e2a),
+        var(--page-bg);
+    background-size:
+        100% 100%,
+        100% max(62.5vw, 100vh),
+        max(100%, 160vh) auto;
+    background-position: center top;
+    background-repeat: no-repeat;
 }
 
 .header {
@@ -138,6 +150,24 @@
     object-fit: cover;
     object-position: center top;
     display: block;
+}
+
+/* Картинка с прозрачным верхом (рога и плавники выходят за край карточки).
+   --image-overhang — доля высоты картинки, которая выступает над карточкой. */
+.cardMediaOverhang {
+    overflow: visible;
+}
+
+.cardMediaOverhang .cardImage {
+    top: auto;
+    bottom: 0;
+    height: calc(100% / (1 - var(--image-overhang)));
+    object-position: center bottom;
+}
+
+.listItem:has(.cardMediaOverhang) {
+    position: relative;
+    z-index: 1;
 }
 
 .cardGradient {

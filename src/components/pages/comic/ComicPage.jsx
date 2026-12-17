@@ -4,7 +4,7 @@ import styles from '../../../styles/pages/ComicPage.module.css';
 import Text from '../../common/Text.jsx';
 import Button from '../../common/Button.jsx';
 import { useLocale } from '../../../context/LocaleContext.jsx';
-import { comic, pageImage } from '../../../content/comic.js';
+import { comic, pageImage, protectImageProps } from '../../../content/comic.js';
 import { comicTranslations } from '../../../locales/comic.js';
 import { landingAssets } from '../../../content/landing.assets.js';
 
@@ -91,7 +91,7 @@ export default function ComicPage() {
                         aria-label={t.next}
                     >
                         {src ? (
-                            <img src={src} alt={t.imageAlt(page)} className={styles.pageImage} />
+                            <img src={src} alt={t.imageAlt(page)} className={styles.pageImage} {...protectImageProps} />
                         ) : (
                             <div className={styles.placeholder}>
                                 {t.pageLabel} {page}

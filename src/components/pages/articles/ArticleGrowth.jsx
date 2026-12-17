@@ -2,29 +2,33 @@ import ArticleTemplate from './template/ArticleTemplate.jsx';
 import { growth } from '../../../content/articles/growth.js';
 
 const p = (key) => ({ type: 'p', key });
-const h2 = (key) => ({ type: 'h2', key });
+const h2 = (key, id) => ({ type: 'h2', key, id });
 const h3 = (key) => ({ type: 'h3', key });
 const divider = { type: 'divider' };
-// Картинки пока не готовы — серые заглушки с подписью, где какая будет
-const image = (label) => ({ type: 'image', label });
+const IMG = '/images/article/growth';
+const image = (name) => ({ type: 'image', src: `${IMG}/${name}.webp` });
 
 /** Порядок блоков статьи «Этапы роста и взросления» (текст — в content/articles/growth.js) */
 const blocks = [
     divider,
     p('intro2'),
     p('intro3'),
-    { type: 'list', keys: ['stage0', 'stage1', 'stage2', 'stage3', 'stage4', 'stage5', 'stage6', 'stage7', 'stage8'] },
-    image('Все стадии роста рядом (от яйца до патриарха)'),
+    // Меню: клик по стадии прокручивает страницу к её разделу (id у заголовков ниже)
+    {
+        type: 'list',
+        keys: ['stage0', 'stage1', 'stage2', 'stage3', 'stage4', 'stage5', 'stage6', 'stage7', 'stage8'],
+        targets: ['egg', 'hatchling', 'adolescent', 'young-adult', 'adult', 'mature-adult', 'elder', 'great-warden', 'ancient-patriarch'],
+    },
+    image('lineup'),
 
     divider,
-    h2('eggTitle'),
-    image('Яйцо'),
+    h2('eggTitle', 'egg'),
     p('egg1'),
     p('egg2'),
 
     divider,
-    h2('hatchlingTitle'),
-    image('Детёныш'),
+    h2('hatchlingTitle', 'hatchling'),
+    image('hatchling'),
     h3('hatchlingEarlyTitle'),
     p('hatchlingEarly'),
     h3('hatchlingMiddleTitle'),
@@ -33,8 +37,8 @@ const blocks = [
     p('hatchlingLate'),
 
     divider,
-    h2('adolescentTitle'),
-    image('Подросток'),
+    h2('adolescentTitle', 'adolescent'),
+    image('adolescent'),
     h3('adolescentEarlyTitle'),
     p('adolescentEarly'),
     h3('adolescentMiddleTitle'),
@@ -43,24 +47,24 @@ const blocks = [
     p('adolescentLate'),
 
     divider,
-    h2('youngTitle'),
-    image('Юный взрослый'),
+    h2('youngTitle', 'young-adult'),
+    image('young-adult'),
     h3('youngEarlyTitle'),
     p('youngEarly'),
     h3('youngLateTitle'),
     p('youngLate'),
 
     divider,
-    h2('adultTitle'),
-    image('Взрослый'),
+    h2('adultTitle', 'adult'),
+    image('adult'),
     h3('adultEarlyTitle'),
     p('adultEarly'),
     h3('adultLateTitle'),
     p('adultLate'),
 
     divider,
-    h2('matureTitle'),
-    image('Глубоко взрослый'),
+    h2('matureTitle', 'mature-adult'),
+    image('mature-adult'),
     h3('mature1Title'),
     p('mature1'),
     h3('mature2Title'),
@@ -69,22 +73,22 @@ const blocks = [
     p('mature3'),
 
     divider,
-    h2('elderTitle'),
-    image('Пожилой'),
+    h2('elderTitle', 'elder'),
+    image('elder'),
     h3('elderEarlyTitle'),
     p('elderEarly'),
     h3('elderLateTitle'),
     p('elderLate'),
 
     divider,
-    h2('wardenTitle'),
-    image('Великий страж'),
+    h2('wardenTitle', 'great-warden'),
+    image('great-warden'),
     p('warden1'),
     p('warden2'),
 
     divider,
-    h2('patriarchTitle'),
-    image('Древний патриарх'),
+    h2('patriarchTitle', 'ancient-patriarch'),
+    image('ancient-patriarch'),
     p('patriarch1'),
     p('patriarch2'),
 
@@ -101,7 +105,9 @@ export default function ArticleGrowth() {
         <ArticleTemplate
             content={growth}
             blocks={blocks}
-            background="#272332"
+            // фон = цвет нижнего края обложки, чтобы не было шва
+            background="#221D2F"
+            heroImage={`${IMG}/cover.webp`}
             titleColor="#E2D4C1"
             titleGlow="#FF0004"
             endGlow="#373E70"

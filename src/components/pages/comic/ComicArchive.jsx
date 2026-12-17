@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import styles from '../../../styles/pages/ComicPage.module.css';
 import Text from '../../common/Text.jsx';
 import { useLocale } from '../../../context/LocaleContext.jsx';
-import { comic, pageImage } from '../../../content/comic.js';
+import { comic, pageImage, protectImageProps } from '../../../content/comic.js';
 import { comicTranslations } from '../../../locales/comic.js';
 import { landingAssets } from '../../../content/landing.assets.js';
 
@@ -110,7 +110,7 @@ function Chapter({ chapter, lang, t, open, onToggle }) {
                                 title={t.imageAlt(n)}
                             >
                                 {src ? (
-                                    <img src={src} alt="" className={styles.thumbImage} loading="lazy" />
+                                    <img src={src} alt="" className={styles.thumbImage} loading="lazy" {...protectImageProps} />
                                 ) : (
                                     <>
                                         <Text variant="h3" color={locked ? '#92C5FF' : '#DADCED'}>

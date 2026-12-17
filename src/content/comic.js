@@ -26,10 +26,27 @@ export const comic = {
     ],
 };
 
-// Адрес картинки страницы. Пока картинок нет — возвращаем null, и на сайте видна серая заглушка.
-// Когда страницы будут загружены, например в storage.yandexcloud.net/zhurzh/comic/en/001.webp:
-//   return `https://storage.yandexcloud.net/zhurzh/comic/${lang}/${String(page).padStart(3, '0')}.webp`;
-// eslint-disable-next-line no-unused-vars
+/**
+ * Сколько страниц уже загружено для каждого языка (страницы 1…N).
+ * Пока картинки лежат в самом сайте: public/comic/en/001.webp, 002.webp …
+ * Формат: WebP, 1200px по ширине, ~60–170 КБ.
+ * Если страница ещё не загружена — на сайте видна серая заглушка.
+ */
+const uploadedPages = { en: 10, ru: 0 };
+
 export function pageImage(lang, page) {
-    return null;
+    if (page < 1 || page > (uploadedPages[lang] ?? 0)) return null;
+    return `/comic/${lang}/${String(page).padStart(3, '0')}.webp`;
 }
+
+/**
+ * Простая защита картинок комикса от сохранения: нет меню по правой кнопке,
+ * картинку нельзя перетащить на рабочий стол, на телефоне не появляется меню «Сохранить».
+ * Полностью защитить картинку в браузере невозможно (её всегда можно заскриншотить),
+ * но так сохранить её «в два клика» уже не получится.
+ */
+export const protectImageProps = {
+    draggable: false,
+    onContextMenu: (e) => e.preventDefault(),
+    onDragStart: (e) => e.preventDefault(),
+};

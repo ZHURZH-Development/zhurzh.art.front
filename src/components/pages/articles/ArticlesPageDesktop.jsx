@@ -4,6 +4,7 @@ import Text from '../../common/Text.jsx';
 import Button from '../../common/Button.jsx';
 import { useLocale } from '../../../context/LocaleContext.jsx';
 import { articlesListing } from '../../../content/articlesListing.js';
+import { landingAssets } from '../../../content/landing.assets.js';
 
 export default function ArticlesPageDesktop() {
     const navigate = useNavigate();
@@ -14,11 +15,11 @@ export default function ArticlesPageDesktop() {
     };
 
     return (
-        <section className={styles.wrapper}>
+        <section className={styles.wrapper} style={{ '--page-bg': `url(${landingAssets.heroBg.desktop})` }}>
             <div className={styles.header}>
                 <div className={styles.headerGrid}>
                     <div className={styles.headerTextColumn}>
-                        <Text variant={'h1'} children={isRu ? 'Больше о мире' : 'More about the World'} className={styles.mainTitle} />
+                        <Text variant={'h1'} children={isRu ? 'Больше о мире' : 'Articles and Lore'} className={styles.mainTitle} />
                         <Text variant={'body'} className={styles.intro}>
                             {isRu
                                 ? 'За пределами комикса мир Морской Реминисценции живёт своей насыщенной жизнью. В статьях вы найдете рассказы о вивернах, их анатомии, культуре, подводных кланах и многом другом, вместе с яркими иллюстрациями!'
@@ -46,7 +47,18 @@ export default function ArticlesPageDesktop() {
                                 }
                             }}
                         >
-                            <div className={styles.cardMedia}>
+                            <div
+                                className={
+                                    article.imageOverhang
+                                        ? `${styles.cardMedia} ${styles.cardMediaOverhang}`
+                                        : styles.cardMedia
+                                }
+                                style={
+                                    article.imageOverhang
+                                        ? { '--image-overhang': article.imageOverhang }
+                                        : undefined
+                                }
+                            >
                                 <img
                                     src={article.image}
                                     alt=""
@@ -63,7 +75,11 @@ export default function ArticlesPageDesktop() {
                                         <Text variant={'h2'} className={styles.cardTitle}>
                                             {isRu ? article.title : article.titleEn}
                                         </Text>
-                                        <Text variant={'body'} className={styles.cardDescription}>
+                                        <Text
+                                            variant={'body'}
+                                            className={styles.cardDescription}
+                                            style={article.descriptionColor ? { color: article.descriptionColor } : undefined}
+                                        >
                                             {isRu ? article.description : article.descriptionEn}
                                         </Text>
                                     </div>

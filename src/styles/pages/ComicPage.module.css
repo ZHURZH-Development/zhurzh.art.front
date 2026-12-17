@@ -54,12 +54,16 @@
     display: block;
     width: 100%;
     height: auto;
+    /* защита от сохранения: картинку нельзя выделить, на iPhone нет меню «Сохранить» */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
 }
 
 /* Серая заглушка, пока нет картинок */
 .placeholder {
     width: 100%;
-    aspect-ratio: 2 / 3;
+    aspect-ratio: 1509 / 2000; /* формат страниц комикса */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -76,7 +80,7 @@
 /* Вместо платной страницы — приглашение на Patreon */
 .paywall {
     width: 100%;
-    aspect-ratio: 2 / 3;
+    aspect-ratio: 1509 / 2000; /* формат страниц комикса */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -213,12 +217,13 @@ button.chapterHeader:focus-visible {
     width: 100%;
     max-width: 1120px;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-    gap: var(--gapHalf);
+    /* 10 страниц в ряд — удобно считать: 1–10, 11–20 … */
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 12px;
 }
 
 .thumb {
-    aspect-ratio: 2 / 3;
+    aspect-ratio: 1509 / 2000; /* формат страниц комикса */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -276,4 +281,11 @@ a.thumb:hover {
     .separator {
         display: none;
     }
+}
+
+/* защита от сохранения для миниатюр в архиве */
+.thumbImage {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
 }

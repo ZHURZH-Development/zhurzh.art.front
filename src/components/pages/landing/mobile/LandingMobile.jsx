@@ -35,12 +35,8 @@ export default function LandingMobile() {
     }, [navigate, localizePath]);
 
     const goArticles = useCallback(() => {
-        if (isRu) {
-            navigate(localizePath('/articles'));
-        } else {
-            window.open('https://www.patreon.com/collection/783458', '_blank', 'noopener,noreferrer');
-        }
-    }, [isRu, navigate, localizePath]);
+        navigate(localizePath('/articles'));
+    }, [navigate, localizePath]);
 
     const goPatreon = useCallback(() => {
         if (isRu) {

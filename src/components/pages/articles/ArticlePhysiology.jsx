@@ -66,8 +66,8 @@ const blocks = [
     {
         type: 'switcher',
         tabs: [
-            { src: `${IMG}/skeleton.webp`, labelKey: 'anatomySkeleton' },
-            { src: `${IMG}/muscles.webp`, labelKey: 'anatomyMuscles' },
+            { src: `${IMG}/skeleton.webp`, srcEn: `${IMG}/skeleton-en.webp`, labelKey: 'anatomySkeleton' },
+            { src: `${IMG}/muscles.webp`, srcEn: `${IMG}/muscles-en.webp`, labelKey: 'anatomyMuscles' },
             { labelKey: 'anatomyReconstruction' }, // картинки пока нет — серая заглушка
         ],
     },
