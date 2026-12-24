@@ -1,7 +1,8 @@
 import ArticleTemplate from './template/ArticleTemplate.jsx';
 import { physiology } from '../../../content/articles/physiology.js';
 
-const p = (key) => ({ type: 'p', key });
+/** Абзац: несколько ключей на ПК — один абзац, на телефоне — отдельные */
+const p = (...keys) => ({ type: 'p', keys });
 const h2 = (key) => ({ type: 'h2', key });
 const h3 = (key) => ({ type: 'h3', key });
 const divider = { type: 'divider' };
@@ -11,38 +12,27 @@ const image = (name) => ({ type: 'image', src: name ? `${IMG}/${name}.webp` : un
 /** Порядок блоков статьи «Физиология» (текст — в content/articles/physiology.js) */
 const blocks = [
     divider,
-    p('intro2'),
-    p('intro3'),
+    p('intro2', 'intro3'),
 
     divider,
     h2('appearanceTitle'),
-    p('appearance1'),
-    p('appearance2'),
+    p('appearance1', 'appearance2'),
     image('appearance'),
-    p('appearance3'),
-    p('appearance4'),
-    p('appearance5'),
+    p('appearance3', 'appearance4', 'appearance5'),
 
     divider,
     h2('colorTitle'),
-    p('color1'),
-    p('color2'),
+    p('color1', 'color2'),
     image('color'),
-    p('color3'),
-    p('color4'),
-    p('color5'),
+    p('color3', 'color4', 'color5'),
 
     divider,
     h2('sizeTitle'),
-    p('size1'),
-    p('size2'),
-    p('size3'),
+    p('size1', 'size2', 'size3'),
 
     divider,
     h2('sensesTitle'),
-    p('senses1'),
-    p('senses2'),
-    p('senses3'),
+    p('senses1', 'senses2', 'senses3'),
 
     divider,
     h2('waterTitle'),
@@ -54,11 +44,8 @@ const blocks = [
             { src: `${IMG}/pair-gills.webp`, titleKey: 'breathingGillsTitle', textKey: 'breathingGillsText' },
         ],
     },
-    p('water2'),
-    p('water3'),
-    p('gills1'),
-    p('gills2'),
-    p('gills3'),
+    p('water2', 'water3'),
+    p('gills1', 'gills2', 'gills3'),
 
     divider,
     h2('musclesTitle'),
@@ -71,15 +58,11 @@ const blocks = [
             { labelKey: 'anatomyReconstruction' }, // картинки пока нет — серая заглушка
         ],
     },
-    p('muscles2'),
-    p('muscles3'),
-    p('muscles4'),
+    p('muscles2', 'muscles3', 'muscles4'),
 
     divider,
     h2('pressureTitle'),
-    p('pressure1'),
-    p('pressure2'),
-    p('pressure3'),
+    p('pressure1', 'pressure2', 'pressure3'),
 
     divider,
     h2('needsTitle'),
@@ -87,8 +70,7 @@ const blocks = [
     h3('foodTitle'),
     p('food1'),
     image('food'),
-    p('food2'),
-    p('drink1'),
+    p('food2', 'drink1'),
     h3('sleepTitle'),
     p('sleep1'),
 

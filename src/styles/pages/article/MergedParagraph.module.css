@@ -1,0 +1,9 @@
+@media (max-width: 768px) {
+    .part {
+        display: block;
+    }
+
+    .part + .part {
+        margin-top: var(--grid-gutter);
+    }
+}

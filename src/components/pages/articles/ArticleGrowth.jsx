@@ -1,7 +1,8 @@
 import ArticleTemplate from './template/ArticleTemplate.jsx';
 import { growth } from '../../../content/articles/growth.js';
 
-const p = (key) => ({ type: 'p', key });
+/** Абзац: несколько ключей на ПК — один абзац, на телефоне — отдельные */
+const p = (...keys) => ({ type: 'p', keys });
 const h2 = (key, id) => ({ type: 'h2', key, id });
 const h3 = (key) => ({ type: 'h3', key });
 const divider = { type: 'divider' };
@@ -11,8 +12,7 @@ const image = (name) => ({ type: 'image', src: `${IMG}/${name}.webp` });
 /** Порядок блоков статьи «Этапы роста и взросления» (текст — в content/articles/growth.js) */
 const blocks = [
     divider,
-    p('intro2'),
-    p('intro3'),
+    p('intro2', 'intro3'),
     // Меню: клик по стадии прокручивает страницу к её разделу (id у заголовков ниже)
     {
         type: 'list',
@@ -23,8 +23,7 @@ const blocks = [
 
     divider,
     h2('eggTitle', 'egg'),
-    p('egg1'),
-    p('egg2'),
+    p('egg1', 'egg2'),
 
     divider,
     h2('hatchlingTitle', 'hatchling'),
@@ -83,14 +82,12 @@ const blocks = [
     divider,
     h2('wardenTitle', 'great-warden'),
     image('great-warden'),
-    p('warden1'),
-    p('warden2'),
+    p('warden1', 'warden2'),
 
     divider,
     h2('patriarchTitle', 'ancient-patriarch'),
     image('ancient-patriarch'),
-    p('patriarch1'),
-    p('patriarch2'),
+    p('patriarch1', 'patriarch2'),
 
     divider,
     { type: 'quote', key: 'conclusion' },

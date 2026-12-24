@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import styles from '../../../../styles/pages/article/ArticleTemplate.module.css';
 import Text from '../../../common/Text.jsx';
 import Button from '../../../common/Button.jsx';
+import MergedParagraph from './MergedParagraph.jsx';
 import { useLocale } from '../../../../context/LocaleContext.jsx';
 
 const TEXT_COLOR = '#DADCED';
@@ -12,19 +13,24 @@ const TAB_COLOR = '#9599C3';
 
 /**
  * Общий шаблон статьи. Статья описывается списком блоков:
- *   { type: 'p', key }                      — абзац
+ *   { type: 'p', keys: [...] }              — абзац; несколько ключей на ПК сливаются в один, на телефоне — отдельные абзацы
  *   { type: 'h2', key }                     — подзаголовок раздела
  *   { type: 'h3', key }                     — подзаголовок внутри раздела
  *   { type: 'divider' }                     — · ✦ · ✦ · ✦ ·
+ *   { type: 'line' }                        — тонкая горизонтальная линия (между кланами)
  *   { type: 'list', keys: [...], targets? } — список строк; targets — id заголовков h2, тогда это меню навигации
+ *   { type: 'bullets', keys: [...] }        — список с маркерами ✦
+ *   { type: 'clan', titleKey, textKey, src, keys: [...] } — крупное название по центру, узкое описание, картинка
+ *                                             и подразделения столбиками (**название** в начале текста становится заголовком)
  *   { type: 'h2', key, id? }                — id нужен, чтобы на заголовок можно было перейти из меню
  *   { type: 'quote', key }                  — итоговый абзац курсивом по центру
- *   { type: 'image', src?, label? }         — картинка (без src — серая заглушка)
+ *   { type: 'image', src?, label?, width?, height? } — картинка (без src — серая заглушка);
+ *                                             width/height держат место, пока картинка грузится, чтобы меню не промахивалось
  *   { type: 'pair', items: [{ src?, titleKey, textKey }, …] } — две картинки рядом с подписями
  *   { type: 'switcher', tabs: [{ src?, srcEn?, labelKey }, …] } — картинка с вкладками (srcEn — английская версия картинки)
  *   { type: 'explore' }                     — блок «Исследуйте мир виверн» + кнопка к статьям
- * content = { ru: {...}, en: {...} }; в тексте [[…]] — будущая ссылка (выделяется цветом).
- * Шапка: обложка (heroImage или заглушка), заголовок title и вступление intro1 курсивом.
+ * content = { ru: {...}, en: {...} }; в тексте [[…]] — будущая ссылка (выделяется цветом), **…** — выделенное слово.
+ * Шапка: обложка (heroImage или заглушка), заголовок title и вступление intro1 курсивом (необязательно).
  * endGlow — цвет лёгкого градиента в самом конце статьи, над нижним баром.
  * titleColor / titleGlow — цвет и свечение заголовка статьи (по умолчанию как на главной: #9DCBFF / #0033FF).
  */
@@ -34,11 +40,15 @@ export default function ArticleTemplate({ content, blocks, background, heroImage
     const tr = (key) => (isRu ? content.ru[key] : content.en[key] ?? content.ru[key]) ?? '';
 
     const withLinks = (text) =>
-        text.split(/(\[\[[^\]]+\]\])/).map((part, i) =>
+        text.split(/(\[\[[^\]]+\]\]|\*\*[^*]+\*\*)/).map((part, i) =>
             part.startsWith('[[') ? (
                 <span key={i} className={styles.futureLink}>
                     {part.slice(2, -2)}
                 </span>
+            ) : part.startsWith('**') ? (
+                <strong key={i} className={styles.term}>
+                    {part.slice(2, -2)}
+                </strong>
             ) : (
                 part
             )
@@ -50,9 +60,12 @@ export default function ArticleTemplate({ content, blocks, background, heroImage
         switch (block.type) {
             case 'p':
                 return (
-                    <Text key={i} indent={28} color={TEXT_COLOR} className={styles.alignJustifiedText}>
-                        {withLinks(tr(block.key))}
-                    </Text>
+                    <MergedParagraph
+                        key={i}
+                        parts={block.keys.map((key) => withLinks(tr(key)))}
+                        color={TEXT_COLOR}
+                        className={styles.alignJustifiedText}
+                    />
                 );
             case 'h2':
                 return (
@@ -70,7 +83,12 @@ export default function ArticleTemplate({ content, blocks, background, heroImage
                 );
             case 'list':
                 return (
-                    <ul key={i} className={block.targets ? styles.navList : styles.list}>
+                    <ul
+                        key={i}
+                        className={block.targets ? styles.navList : styles.list}
+                        // меню: сначала весь левый столбик, потом правый; лишний пункт — по центру внизу
+                        style={block.targets && { '--nav-rows': Math.floor(block.keys.length / 2) }}
+                    >
                         {block.keys.map((key, k) => {
                             const target = block.targets?.[k];
                             const text = target ? (
@@ -99,6 +117,43 @@ export default function ArticleTemplate({ content, blocks, background, heroImage
                         })}
                     </ul>
                 );
+            case 'bullets':
+                return (
+                    <ul key={i} className={styles.bullets}>
+                        {block.keys.map((key) => (
+                            <li key={key}>
+                                <Text color={TEXT_COLOR}>{withLinks(tr(key))}</Text>
+                            </li>
+                        ))}
+                    </ul>
+                );
+            case 'clan':
+                return (
+                    <Fragment key={i}>
+                        <div className={`${styles.alignCenterText} ${styles.clanTitle}`}>
+                            <Text variant="h2" color={SUBHEADING_COLOR}>{tr(block.titleKey)}</Text>
+                        </div>
+                        <div className={styles.halfContainer}>
+                            <Text italic color={ACCENT_COLOR} className={`${styles.alignCenterText} ${styles.balanced}`}>
+                                {withLinks(tr(block.textKey))}
+                            </Text>
+                        </div>
+                        <img src={block.src} alt="" className={styles.image} width={block.width} height={block.height} />
+                        <div className={styles.columns} style={{ '--columns': block.keys.length }}>
+                            {block.keys.map((key) => {
+                                const [, name, text] = tr(key).match(/^\*\*(.+?)\*\*\s*(.*)$/s);
+                                return (
+                                    <div key={key} className={styles.pairItem}>
+                                        <Text variant="h3" color={ACCENT_COLOR}>{name}</Text>
+                                        <Text color={TEXT_COLOR}>
+                                            {withLinks(text.charAt(0).toUpperCase() + text.slice(1))}
+                                        </Text>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </Fragment>
+                );
             case 'quote':
                 return (
                     <div key={i} className={styles.halfContainer}>
@@ -109,9 +164,11 @@ export default function ArticleTemplate({ content, blocks, background, heroImage
                 );
             case 'divider':
                 return <Text key={i} color={ACCENT_COLOR} className={styles.alignCenterText} children="· ✦ · ✦ · ✦ ·" />;
+            case 'line':
+                return <hr key={i} className={styles.line} />;
             case 'image':
                 return block.src ? (
-                    <img key={i} src={block.src} alt="" className={styles.image} />
+                    <img key={i} src={block.src} alt="" className={styles.image} width={block.width} height={block.height} />
                 ) : (
                     <div key={i} className={`${styles.placeholder} ${styles.imagePlaceholder}`}>
                         {block.label ?? placeholderLabel}
@@ -174,7 +231,7 @@ export default function ArticleTemplate({ content, blocks, background, heroImage
             {/* Обложка — фоном под заголовком: заголовок стоит на тёмной нижней части картинки */}
             <div
                 className={`${styles.content} ${heroImage ? styles.contentOnCover : ''}`}
-                style={heroImage ? { backgroundImage: `url(${heroImage})` } : undefined}
+                style={heroImage ? { '--hero-image': `url(${heroImage})` } : undefined}
             >
                 <div className={styles.alignCenterText}>
                     <Text
@@ -188,13 +245,15 @@ export default function ArticleTemplate({ content, blocks, background, heroImage
                         {tr('title')}
                     </Text>
                 </div>
-                <div className={styles.halfContainer}>
-                    <div className={styles.alignCenterText}>
-                        <Text italic color={ACCENT_COLOR}>
-                            {withLinks(tr('intro1'))}
-                        </Text>
+                {tr('intro1') && (
+                    <div className={styles.halfContainer}>
+                        <div className={styles.alignCenterText}>
+                            <Text italic color={ACCENT_COLOR}>
+                                {withLinks(tr('intro1'))}
+                            </Text>
+                        </div>
                     </div>
-                </div>
+                )}
             </div>
             <div className={styles.main}>{blocks.map(renderBlock)}</div>
             {endGlow && <div className={styles.endGlowSpace} aria-hidden="true" />}

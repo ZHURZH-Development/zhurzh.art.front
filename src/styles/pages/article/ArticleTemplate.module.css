@@ -10,10 +10,20 @@
 /* ==== Шапка: обложка + заголовок + вступление ==== */
 /* Обложка на всю ширину, заголовок опускается на её нижнюю (тёмную) часть */
 .content.contentOnCover {
-    background-size: 100% auto;
-    background-position: top center;
-    background-repeat: no-repeat;
+    position: relative;
+    isolation: isolate;
     padding-top: clamp(180px, 34vw, 640px);
+}
+
+/* Сама обложка. Её низ обрезается по высоте блока, поэтому плавно растворяем его в цвете фона — без шва */
+.content.contentOnCover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--hero-image) top center / 100% auto no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 98%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 98%);
 }
 
 /* Пока нет картинки обложки — серая заглушка */
@@ -85,6 +95,34 @@
     gap: 6px;
 }
 
+/* Список с маркерами ✦ (кланы, ресурсы) */
+.bullets {
+    grid-column: 3 / 11;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.bullets li {
+    position: relative;
+}
+
+.bullets li::before {
+    content: '✦';
+    position: absolute;
+    left: -24px;
+    color: #e6c196;
+}
+
+/* Выделенное слово в начале пункта */
+.term {
+    font-weight: 500;
+    color: #e6c196;
+}
+
 /* Меню навигации по статье: плоские кнопки по центру, ведут к разделам на этой же странице */
 .navList {
     grid-column: 2 / 12;
@@ -94,29 +132,16 @@
     /* два ровных столбика одинаковой ширины */
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 290px));
+    grid-template-rows: repeat(var(--nav-rows), auto);
+    grid-auto-flow: column;
     justify-content: center;
     gap: 10px;
 }
 
-/* Порядок: левый столбик — пункты 1–4 (стадии 0–3), правый — 5–8 (стадии 4–7),
-   девятый (стадия 8) — в последнем ряду по центру под двумя столбиками */
-.navList li:nth-child(-n + 4) {
-    grid-column: 1;
-    grid-row: auto;
-}
-
-.navList li:nth-child(n + 5):nth-child(-n + 8) {
-    grid-column: 2;
-}
-
-.navList li:nth-child(1), .navList li:nth-child(5) { grid-row: 1; }
-.navList li:nth-child(2), .navList li:nth-child(6) { grid-row: 2; }
-.navList li:nth-child(3), .navList li:nth-child(7) { grid-row: 3; }
-.navList li:nth-child(4), .navList li:nth-child(8) { grid-row: 4; }
-
-.navList li:nth-child(9) {
+/* Нечётный последний пункт — в отдельном ряду по центру под двумя столбиками */
+.navList li:last-child:nth-child(odd) {
     grid-column: 1 / -1;
-    grid-row: 5;
+    grid-row: calc(var(--nav-rows) + 1);
     justify-self: center;
     width: calc((100% - 10px) / 2);
 }
@@ -160,6 +185,7 @@
 .image {
     grid-column: 2 / 12;
     width: 100%;
+    height: auto;
     padding-top: var(--gapHalf);
 }
 
@@ -208,6 +234,38 @@
 
 .pairText {
     max-width: 440px;
+}
+
+/* ==== Клан: название, узкое описание, картинка, подразделения столбиками ==== */
+.clanTitle {
+    margin-top: var(--gapx2);
+}
+
+/* Тонкая линия между кланами */
+.line {
+    grid-column: 2 / 12;
+    width: 100%;
+    height: 1px;
+    margin: var(--gap) 0 0;
+    border: 0;
+    background: rgba(230, 193, 150, 0.35);
+}
+
+.line + .clanTitle {
+    margin-top: var(--gap);
+}
+
+/* Строки примерно одной длины — без одиночного слова на последней */
+.balanced {
+    text-wrap: balance;
+}
+
+.columns {
+    grid-column: 2 / 12;
+    display: grid;
+    grid-template-columns: repeat(var(--columns), 1fr);
+    gap: var(--gapx2);
+    margin-top: var(--gapHalf);
 }
 
 /* ==== Картинка с переключателем (вкладки под картинкой) ==== */
@@ -280,13 +338,34 @@
     .alignJustifiedText,
     .subheading,
     .list,
+    .bullets,
     .halfContainer,
     .image,
     .imagePlaceholder,
     .pair,
+    .columns,
+    .line,
+    .navList,
     .switcher,
     .buttonWrapper {
         grid-column: 1 / -1;
+    }
+
+    .columns {
+        grid-template-columns: 1fr;
+        gap: var(--gap);
+    }
+
+    /* На телефоне меню — в один столбик, по порядку */
+    .navList {
+        grid-template-columns: minmax(0, 320px);
+        grid-template-rows: none;
+        grid-auto-flow: row;
+    }
+
+    .navList li:last-child:nth-child(odd) {
+        grid-row: auto;
+        width: 100%;
     }
 
     .pair {

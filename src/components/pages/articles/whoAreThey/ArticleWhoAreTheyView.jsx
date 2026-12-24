@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import Text from '../../../common/Text.jsx';
+import MergedParagraph from '../template/MergedParagraph.jsx';
 import Button from '../../../common/Button.jsx';
 import { useNavigate } from 'react-router-dom';
 import { useLocale } from '../../../../context/LocaleContext.jsx';
@@ -19,20 +20,23 @@ export default function ArticleWhoAreTheyView({ styles, getImage }) {
                 part
             )
         );
-    const paragraph = (key) => (
-        <Text key={key} indent={28} color={'#DADCED'} className={styles.alignJustifiedText}>
-            {withLinks(tr(key))}
-        </Text>
+    // Несколько ключей: на ПК — один абзац, на телефоне — отдельные
+    const paragraph = (keys) => (
+        <MergedParagraph
+            parts={keys.map((key) => withLinks(tr(key)))}
+            color={'#DADCED'}
+            className={styles.alignJustifiedText}
+        />
     );
     const divider = <Text color={'#E6C196'} children={'· ✦ · ✦ · ✦ ·'} className={styles.alignCenterText}/>;
 
-    // Разделы статьи: заголовок, абзацы и после какого абзаца стоит картинка
+    // Разделы статьи: заголовок, текст до картинки, картинка, текст после
     const sections = [
-        { title: 'appearanceTitle', paragraphs: ['appearance1', 'appearance2', 'appearance3', 'appearance4'], imageAfter: 1, image: 2 },
-        { title: 'habitatTitle', paragraphs: ['habitat1', 'habitat2'], imageAfter: 0, image: 3 },
-        { title: 'societyTitle', paragraphs: ['society1', 'society2', 'society3', 'society4'], imageAfter: 1, image: 4 },
-        { title: 'relationsTitle', paragraphs: ['relations1', 'relations2', 'relations3', 'relations4'], imageAfter: 1, image: 5 },
-        { title: 'cultureTitle', paragraphs: ['culture1', 'culture2', 'culture3', 'culture4'], imageAfter: 1, image: 6 },
+        { title: 'appearanceTitle', before: ['appearance1', 'appearance2'], after: ['appearance3', 'appearance4'], image: 2 },
+        { title: 'habitatTitle', before: ['habitat1'], after: ['habitat2'], image: 3 },
+        { title: 'societyTitle', before: ['society1', 'society2'], after: ['society3', 'society4'], image: 4 },
+        { title: 'relationsTitle', before: ['relations1', 'relations2'], after: ['relations3', 'relations4'], image: 5 },
+        { title: 'cultureTitle', before: ['culture1', 'culture2'], after: ['culture3', 'culture4'], image: 6 },
     ];
 
     return (
@@ -52,9 +56,7 @@ export default function ArticleWhoAreTheyView({ styles, getImage }) {
             <div className={styles.wrap}>
                 <div className={styles.main}>
                     {divider}
-                    {paragraph('intro2')}
-                    {paragraph('intro3')}
-                    {paragraph('intro4')}
+                    {paragraph(['intro2', 'intro3', 'intro4'])}
 
                     {sections.map((section) => (
                         <Fragment key={section.title}>
@@ -62,14 +64,9 @@ export default function ArticleWhoAreTheyView({ styles, getImage }) {
                             <div className={styles.alignCenterText}>
                                 <Text variant={'h2'} children={tr(section.title)}/>
                             </div>
-                            {section.paragraphs.map((key, i) => (
-                                <Fragment key={key}>
-                                    {paragraph(key)}
-                                    {i === section.imageAfter && (
-                                        <img src={getImage(section.image)} alt="" className={styles.image}/>
-                                    )}
-                                </Fragment>
-                            ))}
+                            {paragraph(section.before)}
+                            <img src={getImage(section.image)} alt="" className={styles.image}/>
+                            {paragraph(section.after)}
                         </Fragment>
                     ))}
 
