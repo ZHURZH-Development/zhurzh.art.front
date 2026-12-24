@@ -14,6 +14,17 @@ export default function ArticlesPageDesktop() {
         navigate(localizePath(path));
     };
 
+    const cardLinkProps = (path) => ({
+        tabIndex: 0,
+        onClick: () => go(path),
+        onKeyDown: (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                go(path);
+            }
+        },
+    });
+
     return (
         <section className={styles.wrapper} style={{ '--page-bg': `url(${landingAssets.heroBg.desktop})` }}>
             <div className={styles.header}>
@@ -33,19 +44,12 @@ export default function ArticlesPageDesktop() {
                 {articlesListing.map((article) => (
                     <li key={article.id} className={styles.listItem}>
                         <article
-                            className={styles.card}
+                            className={article.inDevelopment ? `${styles.card} ${styles.cardLocked}` : styles.card}
                             style={{
                                 '--article-text-color': article.textColor,
                                 '--article-title-glow': article.titleGlow,
                             }}
-                            tabIndex={0}
-                            onClick={() => go(article.path)}
-                            onKeyDown={(e) => {
-                                if (e.key === 'Enter' || e.key === ' ') {
-                                    e.preventDefault();
-                                    go(article.path);
-                                }
-                            }}
+                            {...(article.inDevelopment ? { 'aria-disabled': true } : cardLinkProps(article.path))}
                         >
                             <div
                                 className={
@@ -75,13 +79,16 @@ export default function ArticlesPageDesktop() {
                                         <Text variant={'h2'} className={styles.cardTitle}>
                                             {isRu ? article.title : article.titleEn}
                                         </Text>
-                                        <Text
-                                            variant={'body'}
-                                            className={styles.cardDescription}
-                                            style={article.descriptionColor ? { color: article.descriptionColor } : undefined}
-                                        >
-                                            {isRu ? article.description : article.descriptionEn}
-                                        </Text>
+                                        {article.inDevelopment && (
+                                            <Text variant={'body'} className={`${styles.cardDescription} ${styles.cardStatus}`}>
+                                                {isRu ? '[В РАЗРАБОТКЕ]' : '[IN DEVELOPMENT]'}
+                                            </Text>
+                                        )}
+                                        {article.description && (
+                                            <Text variant={'body'} className={styles.cardDescription}>
+                                                {isRu ? article.description : article.descriptionEn}
+                                            </Text>
+                                        )}
                                     </div>
                                 </div>
                             </div>

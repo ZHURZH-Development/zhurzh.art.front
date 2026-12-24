@@ -2,6 +2,8 @@ const STORAGE = 'https://storage.yandexcloud.net/zhurzh/articles/main';
 
 /**
  * `title` / `description` — русская версия (/ru/articles), `titleEn` / `descriptionEn` — английская (/articles).
+ * `inDevelopment: true` — статьи ещё нет: карточка не кликается, под названием надпись [IN DEVELOPMENT].
+ * Когда статья готова, просто убрать эту строку.
  * Listing cards: `image` / `imageMobile` may differ; mobile falls back to desktop when omitted.
  */
 export const articlesListing = [
@@ -98,11 +100,9 @@ export const articlesListing = [
     },
     {
         id: 'oceanDangers',
+        inDevelopment: true,
         titleEn: 'Dangers of the Ocean',
-        descriptionEn: '[IN DEVELOPMENT]',
         title: 'Опасности океана',
-        description: '[В РАЗРАБОТКЕ]',
-        descriptionColor: '#F0645F',
         image: '/images/articles/cards/ocean-dangers.webp',
         imageOverhang: 32 / 392,
         imageMobile: `${STORAGE}/dangerous.png`,
@@ -113,11 +113,9 @@ export const articlesListing = [
     },
     {
         id: 'virpulis',
+        inDevelopment: true,
         titleEn: 'Virpulis and the Wyverns',
-        descriptionEn: '[IN DEVELOPMENT]',
         title: 'Вирпулис и секрет виверн',
-        description: '[В РАЗРАБОТКЕ]',
-        descriptionColor: '#F0645F',
         image: '/images/articles/cards/virpulis.webp',
         imageOverhang: 32 / 392,
         imageMobile: `${STORAGE}/virpulis.png`,

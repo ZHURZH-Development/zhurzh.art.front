@@ -7,6 +7,7 @@ const h2 = (key, id) => ({ type: 'h2', key, id });
 const h3 = (key) => ({ type: 'h3', key });
 const divider = { type: 'divider' };
 const IMG = '/images/article/reproduction';
+const picture = (name) => ({ type: 'image', src: `${IMG}/${name}.webp`, width: 2000, height: 1185 });
 const placeholder = (label) => ({ type: 'image', label }); // картинки пока нет — серая заглушка с подсказкой
 
 /** Порядок блоков статьи «Размножение и семья» (текст — в content/articles/reproduction.js) */
@@ -24,7 +25,7 @@ const blocks = [
     divider,
     h2('bondTitle', 'relation'),
     p('bond1', 'bond2'),
-    placeholder('Картинка: пара виверн, создание Связи'),
+    picture('bond'),
     p('bond3', 'bond4'),
     p('bond5', 'bond6'),
 
@@ -37,7 +38,7 @@ const blocks = [
     divider,
     h2('nestTitle', 'nest-building'),
     p('nest1', 'nest2'),
-    placeholder('Картинка: гнездо'),
+    picture('nests'),
     p('nest3', 'nest4'),
     p('nest5', 'nest6'),
 
@@ -52,14 +53,14 @@ const blocks = [
     divider,
     h2('careTitle', 'nest-care'),
     p('care1'),
-    placeholder('Картинка: уход за гнездом'),
+    picture('egg-danger'),
     { type: 'columns', keys: ['careGuarding', 'careHiding', 'careMixed'] },
     p('care2', 'care3'),
 
     divider,
     h2('birthTitle', 'hatching'),
     p('birth1', 'birth2'),
-    placeholder('Картинка: вылупление детёныша'),
+    picture('hatchling'),
     p('birth3', 'birth4', 'birth5'),
 
     divider,
@@ -79,7 +80,9 @@ const blocks = [
 
     divider,
     h2('selfTitle', 'independence'),
-    p('self1', 'self2', 'self3'),
+    p('self1'),
+    picture('independence'),
+    p('self2', 'self3'),
 
     divider,
     { type: 'explore' },

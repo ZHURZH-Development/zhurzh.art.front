@@ -124,6 +124,15 @@
     opacity: 0.94;
 }
 
+/* Статья ещё в разработке: карточка не кликается */
+.cardLocked {
+    cursor: default;
+}
+
+.cardLocked:hover {
+    opacity: 1;
+}
+
 .card:focus {
     outline: none;
 }
@@ -244,7 +253,27 @@
     text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
 }
 
+.card .cardDescription.cardStatus {
+    color: #f0645f;
+    /* всегда в одну строку, даже в узкой колонке на телефоне */
+    display: block;
+    width: max-content;
+    max-width: none;
+    white-space: nowrap;
+    overflow: visible;
+}
+
+/* описание — сразу под надписью [IN DEVELOPMENT] */
+.cardStatus + .cardDescription {
+    margin-top: -20px;
+}
+
 @media (max-width: 700px) {
+    /* карточка узкая: у статьи в разработке оставляем только название и надпись */
+    .card .cardStatus + .cardDescription {
+        display: none;
+    }
+
     .header {
         padding: 60px 0 40px;
     }

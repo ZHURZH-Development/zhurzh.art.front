@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import Text from '../../../common/Text.jsx';
 import MergedParagraph from '../template/MergedParagraph.jsx';
+import NavMenu from '../template/NavMenu.jsx';
 import Button from '../../../common/Button.jsx';
 import { useNavigate } from 'react-router-dom';
 import { useLocale } from '../../../../context/LocaleContext.jsx';
@@ -30,13 +31,13 @@ export default function ArticleWhoAreTheyView({ styles, getImage }) {
     );
     const divider = <Text color={'#E6C196'} children={'· ✦ · ✦ · ✦ ·'} className={styles.alignCenterText}/>;
 
-    // Разделы статьи: заголовок, текст до картинки, картинка, текст после
+    // Разделы статьи: id для меню, заголовок, текст до картинки, картинка (size держит место, пока она грузится), текст после
     const sections = [
-        { title: 'appearanceTitle', before: ['appearance1', 'appearance2'], after: ['appearance3', 'appearance4'], image: 2 },
-        { title: 'habitatTitle', before: ['habitat1'], after: ['habitat2'], image: 3 },
-        { title: 'societyTitle', before: ['society1', 'society2'], after: ['society3', 'society4'], image: 4 },
-        { title: 'relationsTitle', before: ['relations1', 'relations2'], after: ['relations3', 'relations4'], image: 5 },
-        { title: 'cultureTitle', before: ['culture1', 'culture2'], after: ['culture3', 'culture4'], image: 6 },
+        { id: 'appearance', size: [966, 574], title: 'appearanceTitle', before: ['appearance1', 'appearance2'], after: ['appearance3', 'appearance4'], image: 2 },
+        { id: 'habitat', size: [964, 380], title: 'habitatTitle', before: ['habitat1'], after: ['habitat2'], image: 3 },
+        { id: 'society', size: [964, 603], title: 'societyTitle', before: ['society1', 'society2'], after: ['society3', 'society4'], image: 4 },
+        { id: 'relations', size: [946, 591], title: 'relationsTitle', before: ['relations1', 'relations2'], after: ['relations3', 'relations4'], image: 5 },
+        { id: 'culture', size: [964, 380], title: 'cultureTitle', before: ['culture1', 'culture2'], after: ['culture3', 'culture4'], image: 6 },
     ];
 
     return (
@@ -55,17 +56,20 @@ export default function ArticleWhoAreTheyView({ styles, getImage }) {
             </div>
             <div className={styles.wrap}>
                 <div className={styles.main}>
+                    <NavMenu items={sections.map(({ id, title }) => ({ target: id, text: tr(title) }))} />
+
                     {divider}
                     {paragraph(['intro2', 'intro3', 'intro4'])}
 
                     {sections.map((section) => (
                         <Fragment key={section.title}>
                             {divider}
-                            <div className={styles.alignCenterText}>
+                            <div id={section.id} className={`${styles.alignCenterText} ${styles.anchor}`}>
                                 <Text variant={'h2'} children={tr(section.title)}/>
                             </div>
                             {paragraph(section.before)}
-                            <img src={getImage(section.image)} alt="" className={styles.image}/>
+                            <img src={getImage(section.image)} alt="" className={styles.image}
+                                 width={section.size[0]} height={section.size[1]}/>
                             {paragraph(section.after)}
                         </Fragment>
                     ))}

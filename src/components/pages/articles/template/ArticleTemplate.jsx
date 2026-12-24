@@ -4,6 +4,7 @@ import styles from '../../../../styles/pages/article/ArticleTemplate.module.css'
 import Text from '../../../common/Text.jsx';
 import Button from '../../../common/Button.jsx';
 import MergedParagraph from './MergedParagraph.jsx';
+import NavMenu from './NavMenu.jsx';
 import { useLocale } from '../../../../context/LocaleContext.jsx';
 
 const TEXT_COLOR = '#DADCED';
@@ -98,39 +99,15 @@ export default function ArticleTemplate({ content, blocks, background, heroImage
                     </div>
                 );
             case 'list':
-                return (
-                    <ul
-                        key={i}
-                        className={block.targets ? styles.navList : styles.list}
-                        // меню: сначала весь левый столбик, потом правый; лишний пункт — по центру внизу
-                        style={block.targets && { '--nav-rows': Math.floor(block.keys.length / 2) }}
-                    >
-                        {block.keys.map((key, k) => {
-                            const target = block.targets?.[k];
-                            const text = target ? (
-                                <span>{tr(key)}</span>
-                            ) : (
+                return block.targets ? (
+                    <NavMenu key={i} items={block.keys.map((key, k) => ({ target: block.targets[k], text: tr(key) }))} />
+                ) : (
+                    <ul key={i} className={styles.list}>
+                        {block.keys.map((key) => (
+                            <li key={key}>
                                 <Text italic color={ACCENT_COLOR}>{withLinks(tr(key))}</Text>
-                            );
-                            return (
-                                <li key={key}>
-                                    {target ? (
-                                        <a
-                                            href={`#${target}`}
-                                            className={styles.listLink}
-                                            onClick={(e) => {
-                                                e.preventDefault();
-                                                document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                                            }}
-                                        >
-                                            {text}
-                                        </a>
-                                    ) : (
-                                        text
-                                    )}
-                                </li>
-                            );
-                        })}
+                            </li>
+                        ))}
                     </ul>
                 );
             case 'bullets':
@@ -186,7 +163,7 @@ export default function ArticleTemplate({ content, blocks, background, heroImage
                         {block.items.map((item) => (
                             <div key={item.titleKey} className={styles.pairItem}>
                                 {item.src ? (
-                                    <img src={item.src} alt="" className={styles.image} />
+                                    <img src={item.src} alt="" className={styles.image} width={item.width} height={item.height} />
                                 ) : (
                                     <div className={styles.placeholder}>{placeholderLabel}</div>
                                 )}
@@ -274,7 +251,7 @@ function Switcher({ tabs, tr, isRu, placeholderLabel }) {
     return (
         <div className={styles.switcher}>
             {current.src ? (
-                <img src={(!isRu && current.srcEn) || current.src} alt={tr(current.labelKey)} className={styles.image} />
+                <img src={(!isRu && current.srcEn) || current.src} alt={tr(current.labelKey)} className={styles.image} width={current.width} height={current.height} />
             ) : (
                 <div className={styles.placeholder}>
                     {placeholderLabel}: {tr(current.labelKey)}

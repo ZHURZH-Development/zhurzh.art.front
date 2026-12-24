@@ -61,7 +61,13 @@
 .image {
     grid-column: 2 / 12;
     width: 100%;
+    height: auto;
     padding-top: var(--gapHalf);
+}
+
+/* Заголовок, к которому прокручивает меню: не прячется под шапкой сайта */
+.anchor {
+    scroll-margin-top: calc(var(--header-height) + 24px);
 }
 
 .alignCenterText {

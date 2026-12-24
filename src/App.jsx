@@ -17,6 +17,7 @@ import ArticleWhoAreThey from './components/pages/articles/ArticleWhoAreThey.jsx
 import ArticlePhysiology from './components/pages/articles/ArticlePhysiology.jsx';
 import ArticleGrowth from './components/pages/articles/ArticleGrowth.jsx';
 import ArticleReproduction from './components/pages/articles/ArticleReproduction.jsx';
+import ArticleNames from './components/pages/articles/ArticleNames.jsx';
 import ComicPage from './components/pages/comic/ComicPage.jsx';
 import ComicArchive from './components/pages/comic/ComicArchive.jsx';
 import PageNotFound from './components/pages/PageNotFound.jsx';
@@ -83,6 +84,7 @@ function AppRoutes() {
                 <Route path="/articles/physiology" element={<ArticlePhysiology />} />
                 <Route path="/articles/growth" element={<ArticleGrowth />} />
                 <Route path="/articles/reproduction" element={<ArticleReproduction />} />
+                <Route path="/articles/names" element={<ArticleNames />} />
                 <Route path="/comic" element={<ComicArchive />} />
                 <Route path="/comic/archive" element={<ComicArchive />} />
                 <Route path="/comic/:page" element={<ComicPage />} />
@@ -94,6 +96,7 @@ function AppRoutes() {
                 <Route path="/ru/articles/physiology" element={<ArticlePhysiology />} />
                 <Route path="/ru/articles/growth" element={<ArticleGrowth />} />
                 <Route path="/ru/articles/reproduction" element={<ArticleReproduction />} />
+                <Route path="/ru/articles/names" element={<ArticleNames />} />
                 <Route path="/ru/comic" element={<ComicArchive />} />
                 <Route path="/ru/comic/archive" element={<ComicArchive />} />
                 <Route path="/ru/comic/:page" element={<ComicPage />} />
