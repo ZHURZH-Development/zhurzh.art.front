@@ -4,7 +4,7 @@ import { names } from '../../../content/articles/names.js';
 /** Абзац: несколько ключей на ПК — один абзац, на телефоне — отдельные */
 const p = (...keys) => ({ type: 'p', keys });
 const h2 = (key, id) => ({ type: 'h2', key, id });
-const h3 = (key) => ({ type: 'h3', key });
+const wyvernNames = (...items) => ({ type: 'expandables', items });
 const bullets = (...keys) => ({ type: 'bullets', keys });
 const divider = { type: 'divider' };
 const picture = (name) => ({ type: 'image', src: `/images/article/names/${name}.webp`, width: 2000, height: 1185 });
@@ -50,23 +50,20 @@ const blocks = [
     divider,
     h2('examplesTitle', 'examples'),
     p('examples1'),
-    h3('altumarTitle'),
-    bullets('altumarGiven', 'altumarSoul', 'altumarMeaning', 'altumarShort'),
-    p('altumarText'),
-    h3('viridiTitle'),
-    bullets('viridiGiven', 'viridiSoul', 'viridiMeaning'),
-    p('viridiText'),
+    // Сначала картинка, под ней кнопки с именами — в том же порядке, что виверны на картинке
     picture('viridi-altumar'),
-    h3('virmosTitle'),
-    bullets('virmosGiven', 'virmosSoul', 'virmosMeaning'),
-    h3('iterinastrisTitle'),
-    bullets('iterinastrisGiven', 'iterinastrisSoul', 'iterinastrisMeaning', 'iterinastrisShort'),
-    p('iterinastrisText'),
+    wyvernNames(
+        { titleKey: 'viridiTitle', keys: ['viridiGiven', 'viridiSoul', 'viridiMeaning'], textKey: 'viridiText' },
+        { titleKey: 'altumarTitle', keys: ['altumarGiven', 'altumarSoul', 'altumarMeaning', 'altumarShort'], textKey: 'altumarText' }
+    ),
     picture('virmos-iterinastris'),
-    h3('obskurusTitle'),
-    bullets('obskurusGiven', 'obskurusSoul', 'obskurusCurrent'),
-    p('obskurusText'),
+    wyvernNames(
+        { titleKey: 'virmosTitle', keys: ['virmosGiven', 'virmosSoul', 'virmosMeaning'] },
+        { titleKey: 'iterinastrisTitle', keys: ['iterinastrisGiven', 'iterinastrisSoul', 'iterinastrisMeaning', 'iterinastrisShort'] }
+    ),
+    p('iterinastrisText'),
     picture('obskurus'),
+    wyvernNames({ titleKey: 'obskurusTitle', keys: ['obskurusGiven', 'obskurusSoul', 'obskurusCurrent'], textKey: 'obskurusText' }),
 
     divider,
     h2('lifeTitle', 'through-life'),

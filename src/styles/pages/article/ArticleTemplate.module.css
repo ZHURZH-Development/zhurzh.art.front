@@ -176,6 +176,65 @@
     outline: none;
 }
 
+/* ==== Кнопки с раскрывающимся текстом (имена виверн под картинкой) ==== */
+.expandables {
+    grid-column: 2 / 12;
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 440px));
+    justify-content: space-around;
+    align-items: start;
+    gap: var(--gap);
+    margin: var(--gapHalf) 0 var(--gap);
+}
+
+.expandButton {
+    width: 100%;
+    height: auto;
+    gap: 10px;
+    font-size: 18px;
+}
+
+.expandArrow {
+    flex: none;
+    transition: transform 0.25s ease;
+}
+
+.expandButton[aria-expanded='true'] .expandArrow {
+    transform: rotate(180deg);
+}
+
+/* Высота плавно меняется от 0 до высоты текста; закрытый текст скрыт и от клавиатуры, и от чтения с экрана */
+.expandPanel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.3s ease, visibility 0.3s;
+}
+
+.expandPanelOpen {
+    grid-template-rows: 1fr;
+    visibility: visible;
+}
+
+.expandContent {
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.expandContent > :first-child {
+    margin-top: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .expandPanel,
+    .expandArrow {
+        transition: none;
+    }
+}
+
 /* Заголовок, к которому прокручивает меню: не прячется под шапкой сайта */
 .anchor {
     scroll-margin-top: calc(var(--header-height) + 24px);
@@ -353,11 +412,17 @@
     .imagePlaceholder,
     .pair,
     .columns,
+    .expandables,
     .line,
     .navList,
     .switcher,
     .buttonWrapper {
         grid-column: 1 / -1;
+    }
+
+    .expandables {
+        grid-template-columns: 1fr;
+        gap: 14px;
     }
 
     .columns {

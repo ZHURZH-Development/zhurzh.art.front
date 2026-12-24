@@ -5,6 +5,7 @@ import Text from '../../../common/Text.jsx';
 import Button from '../../../common/Button.jsx';
 import MergedParagraph from './MergedParagraph.jsx';
 import NavMenu from './NavMenu.jsx';
+import Expandables from './Expandables.jsx';
 import { useLocale } from '../../../../context/LocaleContext.jsx';
 
 const TEXT_COLOR = '#DADCED';
@@ -30,6 +31,8 @@ const TAB_COLOR = '#9599C3';
  *                                             width/height держат место, пока картинка грузится, чтобы меню не промахивалось
  *   { type: 'pair', items: [{ src?, titleKey, textKey }, …] } — две картинки рядом с подписями
  *   { type: 'switcher', tabs: [{ src?, srcEn?, labelKey }, …] } — картинка с вкладками (srcEn — английская версия картинки)
+ *   { type: 'expandables', items: [{ titleKey, keys: [...], textKey? }, …] } — кнопки в ряд с раскрывающимся текстом:
+ *                                             keys — список с маркерами ✦, textKey — абзац под ним
  *   { type: 'explore' }                     — блок «Исследуйте мир виверн» + кнопка к статьям
  * content = { ru: {...}, en: {...} }; в тексте [[…]] — будущая ссылка (выделяется цветом), **…** — выделенное слово.
  * Шапка: обложка (heroImage или заглушка), заголовок title и вступление intro1 курсивом (необязательно).
@@ -73,6 +76,16 @@ export default function ArticleTemplate({ content, blocks, background, heroImage
         </div>
     );
 
+    const renderBullets = (keys, reactKey) => (
+        <ul key={reactKey} className={styles.bullets}>
+            {keys.map((key) => (
+                <li key={key}>
+                    <Text color={TEXT_COLOR}>{withLinks(tr(key))}</Text>
+                </li>
+            ))}
+        </ul>
+    );
+
     const renderBlock = (block, i) => {
         switch (block.type) {
             case 'p':
@@ -111,14 +124,21 @@ export default function ArticleTemplate({ content, blocks, background, heroImage
                     </ul>
                 );
             case 'bullets':
+                return renderBullets(block.keys, i);
+            case 'expandables':
                 return (
-                    <ul key={i} className={styles.bullets}>
-                        {block.keys.map((key) => (
-                            <li key={key}>
-                                <Text color={TEXT_COLOR}>{withLinks(tr(key))}</Text>
-                            </li>
-                        ))}
-                    </ul>
+                    <Expandables
+                        key={i}
+                        items={block.items.map(({ titleKey, keys, textKey }) => ({
+                            title: tr(titleKey),
+                            content: (
+                                <>
+                                    {renderBullets(keys)}
+                                    {textKey && <Text color={TEXT_COLOR}>{withLinks(tr(textKey))}</Text>}
+                                </>
+                            ),
+                        }))}
+                    />
                 );
             case 'columns':
                 return renderColumns(block.keys, i);
