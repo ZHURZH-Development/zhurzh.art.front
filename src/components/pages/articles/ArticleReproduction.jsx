@@ -8,9 +8,11 @@ const h3 = (key) => ({ type: 'h3', key });
 const divider = { type: 'divider' };
 const IMG = '/images/article/reproduction';
 const picture = (name) => ({ type: 'image', src: `${IMG}/${name}.webp`, width: 2000, height: 1185 });
-const placeholder = (label) => ({ type: 'image', label }); // картинки пока нет — серая заглушка с подсказкой
 
-/** Порядок блоков статьи «Размножение и семья» (текст — в content/articles/reproduction.js) */
+/**
+ * Порядок блоков статьи «Размножение и семья» (текст — в content/articles/reproduction.js).
+ * Картинки стоят там же, где в первой версии статьи автора («Размножение_.pdf»).
+ */
 const blocks = [
     // Меню: клик прокручивает страницу к разделу (id у заголовков ниже)
     {
@@ -24,44 +26,46 @@ const blocks = [
 
     divider,
     h2('bondTitle', 'relation'),
-    p('bond1', 'bond2'),
+    p('bond1'),
     picture('bond'),
-    p('bond3', 'bond4'),
-    p('bond5', 'bond6'),
+    p('bond2', 'bond3'),
+    p('bond4', 'bond5', 'bond6'),
+    picture('malsinmari'),
 
     divider,
     h2('placeTitle', 'nest-place'),
-    p('place1', 'place2', 'place3'),
-    placeholder('Картинка: выбор места для гнезда'),
+    p('place1', 'place2'),
+    picture('inheritance'),
+    p('place3'),
     p('place4', 'place5'),
 
     divider,
     h2('nestTitle', 'nest-building'),
     p('nest1', 'nest2'),
-    picture('nests'),
     p('nest3', 'nest4'),
+    picture('egg-danger'),
     p('nest5', 'nest6'),
 
     divider,
     h2('eggTitle', 'egg'),
     p('egg1', 'egg2'),
-    placeholder('Картинка: яйцо и его созревание'),
     p('egg3', 'egg4'),
+    picture('egg-evolution'),
     h3('timeTitle'),
     p('time1', 'time2', 'time3', 'time4'),
 
     divider,
     h2('careTitle', 'nest-care'),
     p('care1'),
-    picture('egg-danger'),
     { type: 'columns', keys: ['careGuarding', 'careHiding', 'careMixed'] },
+    picture('nests'),
     p('care2', 'care3'),
 
     divider,
     h2('birthTitle', 'hatching'),
     p('birth1', 'birth2'),
-    picture('hatchling'),
     p('birth3', 'birth4', 'birth5'),
+    picture('hatchling'),
 
     divider,
     h2('skillsTitle', 'first-skills'),
@@ -70,19 +74,17 @@ const blocks = [
     divider,
     h2('raisingTitle', 'upbringing'),
     p('raising1', 'raising2'),
-    placeholder('Картинка: воспитание детёнышей'),
     p('raising3', 'raising4'),
 
     divider,
     h2('maturityTitle', 'maturity'),
     p('maturity1', 'maturity2'),
+    picture('grown-up'),
     p('maturity3', 'maturity4', 'maturity5'),
 
     divider,
     h2('selfTitle', 'independence'),
-    p('self1'),
-    picture('independence'),
-    p('self2', 'self3'),
+    p('self1', 'self2', 'self3'),
 
     divider,
     { type: 'explore' },
