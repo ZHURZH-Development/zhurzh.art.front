@@ -61,15 +61,18 @@
 | Русский | English | Примечание |
 |---|---|---|
 | Альтумар | Altumar | an inhabitant of Dunes of Dark-Cover Manta ray |
+| Скатик | Mantie | Альтумар, детское прозвище (по картинке автора) |
 | Атенис | Ateniss | |
 | Вирмос | Virmos | |
 | Вириди | Viridi | an inhabitant of the Forest of Waving grass |
+| Травинка | Grassy | Вириди, детское прозвище (по картинке автора) |
 | Кальдрен | Caldren | «драть» |
 | Крейдор | Creydor | Credere — «to trust» + Dor — «gift» |
 | Сибилла | Sybille | sibilus — свист |
 | Обскурус | Obskurus | |
 | Остроносый сын | Sharp-nosed son | |
-| Фьюмар | Fumar | |
+| Фьюмар | Fumar | Reflection of the primal fire |
+| Огонёк | Flamey | Фьюмар, детское прозвище (по картинке автора) |
 | Малсинмаʼри | Malsinma’ri | «Плохой в море», от лат. Malus in mari (написание — решение автора 24.12.2026) |
 
 ## Имена драконов (от валлийского)

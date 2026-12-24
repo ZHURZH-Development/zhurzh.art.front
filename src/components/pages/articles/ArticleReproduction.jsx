@@ -96,7 +96,7 @@ export default function ArticleReproduction() {
             content={reproduction}
             blocks={blocks}
             // фон = цвет нижнего края обложки, чтобы не было шва
-            background="#2E1E48"
+            background="#1D1A4D"
             heroImage={`${IMG}/cover.webp`}
             // цвет и свечение — как у карточки статьи в списке
             titleColor="#C3BDFF"

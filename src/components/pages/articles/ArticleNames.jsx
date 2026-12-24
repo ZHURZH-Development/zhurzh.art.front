@@ -7,8 +7,9 @@ const h2 = (key, id) => ({ type: 'h2', key, id });
 const h3 = (key) => ({ type: 'h3', key });
 const bullets = (...keys) => ({ type: 'bullets', keys });
 const divider = { type: 'divider' };
+const picture = (name) => ({ type: 'image', src: `/images/article/names/${name}.webp`, width: 2000, height: 1185 });
 
-/** Порядок блоков статьи «Происхождение имён виверн» (текст — в content/articles/names.js). Картинок пока нет */
+/** Порядок блоков статьи «Происхождение имён виверн» (текст — в content/articles/names.js). Картинки — на тех же местах, что в первой версии статьи автора */
 const blocks = [
     // Меню: клик прокручивает страницу к разделу (id у заголовков ниже)
     {
@@ -20,6 +21,7 @@ const blocks = [
     divider,
     p('intro2', 'intro3'),
     bullets('introGiven', 'introSoul'),
+    picture('two-names'),
     p('intro4'),
 
     divider,
@@ -30,6 +32,7 @@ const blocks = [
     divider,
     h2('childhoodTitle', 'childhood'),
     p('childhood1', 'childhood2', 'childhood3'),
+    picture('childhood'),
     p('childhood4'),
 
     divider,
@@ -53,14 +56,17 @@ const blocks = [
     h3('viridiTitle'),
     bullets('viridiGiven', 'viridiSoul', 'viridiMeaning'),
     p('viridiText'),
+    picture('viridi-altumar'),
     h3('virmosTitle'),
     bullets('virmosGiven', 'virmosSoul', 'virmosMeaning'),
     h3('iterinastrisTitle'),
     bullets('iterinastrisGiven', 'iterinastrisSoul', 'iterinastrisMeaning', 'iterinastrisShort'),
     p('iterinastrisText'),
+    picture('virmos-iterinastris'),
     h3('obskurusTitle'),
     bullets('obskurusGiven', 'obskurusSoul', 'obskurusCurrent'),
     p('obskurusText'),
+    picture('obskurus'),
 
     divider,
     h2('lifeTitle', 'through-life'),

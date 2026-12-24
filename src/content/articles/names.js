@@ -102,8 +102,8 @@ export const names = {
 
         childhoodTitle: 'The Given Name in Childhood',
         childhood1: 'In everyday life, parents and loved ones rarely call a hatchling by its full Given Name. Instead, they use short, affectionate nicknames that may stay with it throughout childhood.',
-        childhood2: 'For example, little Altumar was called Little Manta by his loved ones, and Viridi was called Grassling.',
-        childhood3: 'Other childhood nicknames include Spark, Little Flame, Bubble, Little Fish, Little Scale and Greenie. The full Given Name is usually heard in more serious conversations.',
+        childhood2: 'For example, little Altumar was called Mantie by his loved ones, and Viridi was called Grassy.',
+        childhood3: 'Other childhood nicknames include Spark, Flamey, Bubble, Little Fish, Little Scale and Greenie. The full Given Name is usually heard in more serious conversations.',
         childhood4: 'As they approach adolescence, hatchlings gradually give up their childhood nicknames, wanting to show others that they are growing up. Around the same time, many of them first start to think about choosing a Soul Name.',
 
         soulTitle: 'The Soul Name',

@@ -13,10 +13,19 @@
     width: 100%;
     min-height: 420px;
     background-color: #0f2440;
-    background-image: url('/images/article/whoAreThey/1.png');
-    background-size: 100% auto;
-    background-position: top center;
-    background-repeat: no-repeat;
+    position: relative;
+    isolation: isolate;
+}
+
+/* Обложка. Её низ обрезается по высоте блока, поэтому плавно растворяем его в цвете фона — без шва */
+.container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url('/images/article/whoAreThey/1.png') top center / 100% auto no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 98%);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent 98%);
 }
 
 .content {
