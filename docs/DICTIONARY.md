@@ -38,7 +38,7 @@
 | Община | Wyvern Community |
 | Родное имя (выбирают родители) | First name / Given name |
 | Родовое гнездо | Ancestral Nest |
-| Связь | Relation |
+| Связь | Bond (решение автора 24.12.2026, в Dictionary.pdf было Relation) |
 | Союз Гнезд | Circle of Nests |
 | Стеклянное письмо (подводный витраж) | Glass Inscription / Underwater Stained Glass |
 | Эпоха Аметистовой Бури | Age of the Amethyst Storm |
@@ -70,7 +70,7 @@
 | Обскурус | Obskurus | |
 | Остроносый сын | Sharp-nosed son | |
 | Фьюмар | Fumar | |
-| Малсинмаʼри | Malus in mari | «Плохой в море» |
+| Малсинмаʼри | Malsinma’ri | «Плохой в море», от лат. Malus in mari (написание — решение автора 24.12.2026) |
 
 ## Имена драконов (от валлийского)
 

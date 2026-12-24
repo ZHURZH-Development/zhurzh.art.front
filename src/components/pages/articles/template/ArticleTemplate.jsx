@@ -20,6 +20,7 @@ const TAB_COLOR = '#9599C3';
  *   { type: 'line' }                        — тонкая горизонтальная линия (между кланами)
  *   { type: 'list', keys: [...], targets? } — список строк; targets — id заголовков h2, тогда это меню навигации
  *   { type: 'bullets', keys: [...] }        — список с маркерами ✦
+ *   { type: 'columns', keys: [...] }        — столбики, **название** в начале текста становится заголовком
  *   { type: 'clan', titleKey, textKey, src, keys: [...] } — крупное название по центру, узкое описание, картинка
  *                                             и подразделения столбиками (**название** в начале текста становится заголовком)
  *   { type: 'h2', key, id? }                — id нужен, чтобы на заголовок можно было перейти из меню
@@ -55,6 +56,21 @@ export default function ArticleTemplate({ content, blocks, background, heroImage
         );
 
     const placeholderLabel = isRu ? 'Картинка' : 'Image';
+
+    /** Столбики: **название** в начале текста становится заголовком столбика */
+    const renderColumns = (keys, reactKey) => (
+        <div key={reactKey} className={styles.columns} style={{ '--columns': keys.length }}>
+            {keys.map((key) => {
+                const [, name, text] = tr(key).match(/^\*\*(.+?)\*\*\s*(.*)$/s);
+                return (
+                    <div key={key} className={styles.pairItem}>
+                        <Text variant="h3" color={ACCENT_COLOR}>{name}</Text>
+                        <Text color={TEXT_COLOR}>{withLinks(text.charAt(0).toUpperCase() + text.slice(1))}</Text>
+                    </div>
+                );
+            })}
+        </div>
+    );
 
     const renderBlock = (block, i) => {
         switch (block.type) {
@@ -127,6 +143,8 @@ export default function ArticleTemplate({ content, blocks, background, heroImage
                         ))}
                     </ul>
                 );
+            case 'columns':
+                return renderColumns(block.keys, i);
             case 'clan':
                 return (
                     <Fragment key={i}>
@@ -139,19 +157,7 @@ export default function ArticleTemplate({ content, blocks, background, heroImage
                             </Text>
                         </div>
                         <img src={block.src} alt="" className={styles.image} width={block.width} height={block.height} />
-                        <div className={styles.columns} style={{ '--columns': block.keys.length }}>
-                            {block.keys.map((key) => {
-                                const [, name, text] = tr(key).match(/^\*\*(.+?)\*\*\s*(.*)$/s);
-                                return (
-                                    <div key={key} className={styles.pairItem}>
-                                        <Text variant="h3" color={ACCENT_COLOR}>{name}</Text>
-                                        <Text color={TEXT_COLOR}>
-                                            {withLinks(text.charAt(0).toUpperCase() + text.slice(1))}
-                                        </Text>
-                                    </div>
-                                );
-                            })}
-                        </div>
+                        {renderColumns(block.keys)}
                     </Fragment>
                 );
             case 'quote':

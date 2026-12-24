@@ -121,7 +121,7 @@ export const growth = {
 
         youngTitle: '3. Young Adult (45–70 Years)',
         youngEarlyTitle: 'Early Young Adulthood (45–60 years)',
-        youngEarly: 'This is when the most noticeable growth spurt happens. The wyvern’s body takes on adult proportions, and its strength and stamina increase. Wyverns also reach sexual maturity at this age. They become more independent and better understand their abilities and limits. They have their first romantic experiences and can form a [[Relation]] with another wyvern.',
+        youngEarly: 'This is when the most noticeable growth spurt happens. The wyvern’s body takes on adult proportions, and its strength and stamina increase. Wyverns also reach sexual maturity at this age. They become more independent and better understand their abilities and limits. They have their first romantic experiences and can form a [[Bond]] with another wyvern.',
         youngLateTitle: 'Late Young Adulthood (60–70 years)',
         youngLate: 'By the end of this period, a wyvern usually has enough life experience and well-developed skills to live on its own. In the community, it holds a more confident position among its kin. Those who have decided to start a family may have their first hatchlings, and with them come new worries and parental duties.',
 

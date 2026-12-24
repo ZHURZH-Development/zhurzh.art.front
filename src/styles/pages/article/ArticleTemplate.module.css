@@ -147,7 +147,12 @@
 }
 
 .listLink {
-    display: block;
+    /* во всю высоту ряда: кнопки рядом всегда одинаковые, даже если название в две строки */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    box-sizing: border-box;
     text-align: center;
     padding: 8px 16px;
     border: 1px solid rgba(230, 193, 150, 0.45);
@@ -265,6 +270,10 @@
     display: grid;
     grid-template-columns: repeat(var(--columns), 1fr);
     gap: var(--gapx2);
+    margin-top: var(--gapHalf);
+}
+
+.columns + .alignJustifiedText {
     margin-top: var(--gapHalf);
 }
 
