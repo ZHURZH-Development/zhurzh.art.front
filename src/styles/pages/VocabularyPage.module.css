@@ -1,0 +1,189 @@
+/* ==== Библиотека ==== */
+.page {
+    padding-top: var(--header-height);
+    background-color: #351f19; /* нижний край картинки шкафа */
+}
+
+/* Полоса поиска: цвет верхнего края картинки, чтобы не было шва */
+.searchStrip {
+    padding: 24px 0 8px;
+    background-color: #180303;
+}
+
+/* Шкаф на всю ширину экрана. Картинка — 2000×1250, все размеры внутри считаются от её ширины:
+   книги нарисованы в том же масштабе и уменьшаются/увеличиваются вместе со шкафом */
+.scene {
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2000 / 1250;
+    background: var(--library-bg) top center / 100% 100% no-repeat;
+}
+
+/* Название — на узкой верхней полке */
+.title {
+    position: absolute;
+    top: 19%;
+    left: 0;
+    right: 0;
+    height: 11%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #e2d4c1;
+    text-shadow: 0 0 30px #ff7a1a;
+}
+
+/* Книги стоят на большой полке вплотную друг к другу (прозрачные поля картинок дают промежуток) */
+.books {
+    position: absolute;
+    top: 27.7%;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.book {
+    position: relative;
+    flex: none;
+    width: 27.95cqw; /* 559 из 2000 — родной размер книги относительно шкафа */
+    container-type: inline-size;
+    text-decoration: none;
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.book img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.book:hover,
+.book:focus-visible {
+    transform: translateY(-2.5%);
+    filter: brightness(1.15) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5));
+    outline: none;
+}
+
+.book:focus-visible .bookTitle {
+    text-decoration: underline;
+}
+
+/* Название — внутри рамки на обложке */
+.bookTitle {
+    position: absolute;
+    top: 12%;
+    bottom: 12%;
+    left: 28%;
+    right: 14%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    font-family: 'Spectral SC', 'Spectral', serif;
+    font-weight: 500;
+    font-size: 9cqw;
+    line-height: 1.25;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+/* ==== Раздел (открытая книга) ==== */
+.section {
+    min-height: 100vh;
+    padding: calc(var(--header-height) + var(--gapx2)) var(--non-work-zone) 96px;
+}
+
+.sectionInner {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gapx2);
+}
+
+.sectionTitle {
+    text-align: center;
+    text-shadow: 0 0 30px var(--book-accent);
+}
+
+.back {
+    align-self: flex-start;
+    color: var(--book-accent);
+    font-size: 18px;
+    text-decoration: none;
+}
+
+.back:hover,
+.back:focus-visible {
+    text-decoration: underline;
+}
+
+.groupTitle {
+    margin-bottom: var(--gapHalf);
+    color: var(--book-accent);
+    scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+/* Слова — в две колонки, строки разделены тонкой линией */
+.words {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+}
+
+.word {
+    scroll-margin-top: calc(var(--header-height) + 24px);
+    padding: 14px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.word dt {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.word dd {
+    margin-top: 4px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .book {
+        transition: none;
+    }
+}
+
+/* На телефоне шкаф слишком мелкий: вместо картинки — его цвета, книги по две в ряд */
+@media (max-width: 768px) {
+    .scene {
+        aspect-ratio: auto;
+        padding: var(--gapx2) 0;
+        background: linear-gradient(to bottom, #180303, #341b0c 30%, #351f19);
+    }
+
+    .title,
+    .books {
+        position: static;
+        height: auto;
+    }
+
+    .books {
+        flex-wrap: wrap;
+        margin-top: var(--gapHalf);
+    }
+
+    .book {
+        width: 50cqw;
+    }
+
+    .words {
+        grid-template-columns: 1fr;
+    }
+}

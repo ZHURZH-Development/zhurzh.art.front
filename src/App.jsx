@@ -20,6 +20,8 @@ import ArticleReproduction from './components/pages/articles/ArticleReproduction
 import ArticleNames from './components/pages/articles/ArticleNames.jsx';
 import ComicPage from './components/pages/comic/ComicPage.jsx';
 import ComicArchive from './components/pages/comic/ComicArchive.jsx';
+import VocabularyPage from './components/pages/vocabulary/VocabularyPage.jsx';
+import VocabularySection from './components/pages/vocabulary/VocabularySection.jsx';
 import PageNotFound from './components/pages/PageNotFound.jsx';
 import CanonicalLink from './components/common/CanonicalLink.jsx';
 import LoginPage from './components/pages/account/LoginPage.jsx';
@@ -88,6 +90,8 @@ function AppRoutes() {
                 <Route path="/comic" element={<ComicArchive />} />
                 <Route path="/comic/archive" element={<ComicArchive />} />
                 <Route path="/comic/:page" element={<ComicPage />} />
+                <Route path="/vocabulary" element={<VocabularyPage />} />
+                <Route path="/vocabulary/:section" element={<VocabularySection />} />
                 {accountRoutes('')}
                 <Route path="/ru" element={<LandingPage />} />
                 <Route path="/ru/articles" element={<ArticlesPage />} />
@@ -100,6 +104,8 @@ function AppRoutes() {
                 <Route path="/ru/comic" element={<ComicArchive />} />
                 <Route path="/ru/comic/archive" element={<ComicArchive />} />
                 <Route path="/ru/comic/:page" element={<ComicPage />} />
+                <Route path="/ru/vocabulary" element={<VocabularyPage />} />
+                <Route path="/ru/vocabulary/:section" element={<VocabularySection />} />
                 {accountRoutes('/ru')}
                 <Route path="*" element={<PageNotFound />} />
             </Routes>

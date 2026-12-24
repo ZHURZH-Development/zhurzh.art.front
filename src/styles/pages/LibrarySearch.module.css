@@ -1,0 +1,223 @@
+.search {
+    position: relative;
+    z-index: 2;
+    width: min(680px, 100% - 2 * var(--non-work-zone));
+    margin: 0 auto;
+}
+
+.field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.field input {
+    width: 100%;
+    height: 48px;
+    padding: 0 48px;
+    border: 1px solid rgba(230, 193, 150, 0.45);
+    border-radius: 24px;
+    background: #2a130d;
+    color: #fff;
+    font: 400 18px 'Spectral', serif;
+}
+
+.field input::placeholder {
+    color: rgba(226, 212, 193, 0.65);
+}
+
+.field input:focus {
+    outline: none;
+    border-color: #e6c196;
+    box-shadow: 0 0 0 3px rgba(230, 193, 150, 0.2);
+}
+
+.icon {
+    position: absolute;
+    left: 16px;
+    width: 20px;
+    height: 20px;
+    color: #e6c196;
+    pointer-events: none;
+}
+
+.clear {
+    position: absolute;
+    right: 6px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    background: none;
+    color: #e6c196;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* Результаты — поверх шкафа, длинный список прокручивается внутри */
+.results {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - var(--header-height) - 110px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    border: 1px solid rgba(230, 193, 150, 0.35);
+    border-radius: var(--border-radius-double);
+    background: #1d0c08;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+    color: #dadced;
+}
+
+.heading {
+    margin-bottom: 8px;
+    color: #e6c196;
+    font: 500 18px 'Spectral SC', serif;
+}
+
+.list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.list a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Кнопка статьи */
+.article {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px;
+    border: 1px solid rgba(230, 193, 150, 0.3);
+    border-radius: 10px;
+    background: rgba(230, 193, 150, 0.08);
+}
+
+.article img {
+    flex: none;
+    width: 128px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.article > span,
+.word {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.articleTitle {
+    color: #fff;
+    font: 500 20px/1.25 'Spectral SC', serif;
+}
+
+.articleDisabled img {
+    opacity: 0.5;
+}
+
+.badge {
+    color: #f0645f;
+    font-size: 15px;
+}
+
+.note {
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+/* Слово из словарика */
+.word {
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+
+.term {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.book {
+    order: -1;
+    color: #b39a80;
+    font-size: 14px;
+}
+
+/* Упоминания — мелким шрифтом */
+.mentions + .mentions {
+    margin-top: 14px;
+}
+
+.mentions h3 {
+    padding: 0 10px;
+    color: #b39a80;
+    font: 600 14px/1.4 'Spectral', serif;
+}
+
+.mentions .list {
+    gap: 0;
+}
+
+.mention {
+    display: block;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.mention mark {
+    background: none;
+    color: #ffd9a8;
+    font-weight: 600;
+}
+
+a.article:hover,
+a.article:focus-visible,
+.word:hover,
+.word:focus-visible,
+.mention:hover,
+.mention:focus-visible {
+    outline: none;
+    background: rgba(230, 193, 150, 0.18);
+}
+
+.more {
+    margin: 4px 10px 0;
+    border: 0;
+    background: none;
+    color: #e6c196;
+    font: 400 14px 'Spectral', serif;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.empty {
+    font-size: 17px;
+}
+
+@media (max-width: 768px) {
+    .results {
+        padding: 14px;
+    }
+
+    .article img {
+        width: 84px;
+    }
+
+    .articleTitle {
+        font-size: 18px;
+    }
+}

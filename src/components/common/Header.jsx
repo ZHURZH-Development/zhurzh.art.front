@@ -152,7 +152,7 @@ export default function Header() {
         { label: t.articlesLore, to: localizePath('/articles') },
         { label: t.worldMap, disabled: true },
         { label: t.characters, disabled: true },
-        { label: t.vocabulary, disabled: true },
+        { label: t.vocabulary, to: localizePath('/vocabulary') },
     ];
     const shopItem = { label: t.shop, disabled: true };
     const aboutItems = [

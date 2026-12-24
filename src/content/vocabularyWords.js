@@ -1,0 +1,137 @@
+/**
+ * Слова для книг словарика. Источник — docs/DICTIONARY.md, пояснения — оттуда же и из статей сайта.
+ * Запись: [слово ru, слово en, пояснение ru, пояснение en]. Пояснения может не быть — тогда видно только слово.
+ */
+export const vocabularyWords = {
+    wyverns: [
+        {
+            id: 'terms',
+            title: { ru: 'Понятия', en: 'Terms' },
+            words: [
+                ['Вирпулис', 'Virpulis', 'Природная способность виверн управлять изменениями собственного тела. Её происхождение остаётся загадкой даже для самих виверн.', 'The natural ability of wyverns to control changes in their own bodies. Its origin remains a mystery even to the wyverns themselves.'],
+                ['Община', 'Wyvern Community', 'Группа виверн, которые живут на одной территории и помогают друг другу выживать.', 'A group of wyverns who live in the same territory and help each other survive.'],
+                ['Союз Гнёзд', 'Circle of Nests', 'Клановая система, на которой держится общество глубоководных виверн. В неё входят шесть кланов.', 'The clan system that the society of deep sea wyverns is built on. It is made up of six clans.'],
+                ['Клановый союз', 'Kinbound'],
+                ['Главный Хранитель', 'Lead Keeper'],
+                ['Великие стражи', 'Great Wardens', 'Виверны старше 170 лет. До таких лет доживают немногие, и встреча с Великим стражем считается большой удачей.', 'Wyverns over 170 years old. Few reach this age, and meeting a Great Warden is considered great luck.'],
+                ['Связь', 'Bond', 'Союз двух виверн, который окончательно формируется с появлением первого детёныша.', 'A union of two wyverns that is fully formed when their first hatchling is born.'],
+                ['Малсинма’ри', 'Malsinma’ri', '«Плохие в море»: прозвище первых детёнышей, появившихся в каждой последующей Связи.', '“Bad in the sea”: a name for the first hatchlings born in each later Bond.'],
+                ['Родовое гнездо', 'Ancestral Nest'],
+                ['Родное имя', 'Given Name', 'Имя, которое виверне выбирают родители.', 'The name a wyvern’s parents choose for it.'],
+                ['Истинное имя', 'Soul Name', 'Имя, которое виверна выбирает себе сама.', 'The name a wyvern chooses for itself.'],
+                ['Стеклянное письмо', 'Glass Inscription', 'Подводный витраж.', 'Underwater stained glass.'],
+                ['Змеи', 'Serpents of the Deep', 'Подводные змеи.', 'Underwater serpents.'],
+                ['Эпоха Аметистовой Бури', 'Age of the Amethyst Storm'],
+            ],
+        },
+        {
+            id: 'clans',
+            title: { ru: 'Кланы', en: 'Clans' },
+            words: [
+                ['Охотники', 'The Hunters', 'Обеспечивают общину мясом, чешуёй, костями и другими ресурсами животного происхождения. Подразделения: Охотники и Кузнецы.', 'Provide the community with meat, scales, bones and other animal resources. Groups: Hunters and Shellsmiths.'],
+                ['Собиратели', 'The Gatherers', 'Добывают растительную пищу, природные материалы и редкие ресурсы. Подразделения: Светлые и Тёмные.', 'Gather plant food, natural materials and rare resources. Groups: Light and Dark Gatherers.'],
+                ['Защитники', 'The Guardians', 'Отвечают за безопасность общины, охрану её территории и исследование новых мест. Подразделения: Стражи и Странники.', 'Keep the community safe, protect its territory and explore new places. Groups: Wardens and Wanderers.'],
+                ['Вестники', 'The Heralds', 'Поддерживают связь между общинами. Подразделения: Водные и Штормовые.', 'Keep communities in touch with each other. Groups: Waterborne and Stormborne Heralds.'],
+                ['Мастера', 'The Masters', 'Отвечают за строительство, искусство и управление запасами общины. Подразделения: Мастера, Ремесленники и Распорядители.', 'Responsible for building, art and managing the community’s supplies. Groups: Builders, Artisans and Stewards.'],
+                ['Хранители', 'The Keepers', 'Обучают младшие поколения, лечат сородичей и сохраняют знания. Подразделения: Наставники и Жрецы.', 'Teach younger generations, heal their kin and preserve knowledge. Groups: Nestkeepers and Tidepriests.'],
+            ],
+        },
+        {
+            id: 'names',
+            title: { ru: 'Имена виверн', en: 'Wyvern Names' },
+            words: [
+                ['Альтумар', 'Altumar', 'Глубокое море. Детское прозвище: Скатик.', 'Deep Sea. Childhood nickname: Mantie.'],
+                ['Атенис', 'Ateniss'],
+                ['Вирмос', 'Virmos', 'Зелёный обычай.', 'Green Custom.'],
+                ['Вириди', 'Viridi', 'Зелёная. Детское прозвище: Травинка.', 'Green. Childhood nickname: Grassy.'],
+                ['Итеринастрис', 'Iterinastris', 'Звёздный путь.', 'Starry Path.'],
+                ['Кальдрен', 'Caldren', 'От слова «драть».', 'From a word meaning “to tear”.'],
+                ['Крейдор', 'Creydor', 'Credere, «доверять», + Dor, «дар».', 'Credere, “to trust”, + Dor, “gift”.'],
+                ['Обскурус', 'Obskurus'],
+                ['Остроносый сын', 'Sharp-nosed son'],
+                ['Сибилла', 'Sybille', 'От sibilus, «свист».', 'From sibilus, “whistle”.'],
+                ['Фьюмар', 'Fumar', 'Отражение первородного огня. Детское прозвище: Огонёк.', 'Reflection of the primal fire. Childhood nickname: Flamey.'],
+            ],
+        },
+    ],
+    dragons: [
+        {
+            id: 'terms',
+            title: { ru: 'Понятия', en: 'Terms' },
+            words: [
+                ['Дом Летописцев', 'House of Chroniclers'],
+                ['Нидтин', 'Neadtine', 'Nead, «гнездо», + Tine, «огонь».', 'Nead, “nest”, + Tine, “fire”.'],
+                ['Тинай Ноф', 'Tinai Noph', 'Tine, «огонь», + Naofa, «сакральный».', 'Tine, “fire”, + Naofa, “sacred”.'],
+            ],
+        },
+        {
+            // Английские написания без пометки в словаре — транслитерация, автор ещё не подтвердила
+            id: 'names',
+            title: { ru: 'Имена драконов', en: 'Dragon Names' },
+            words: [
+                ['Авир', 'Avir', 'Небо', 'Sky'],
+                ['Адайн', 'Adain', 'Крыло', 'Wing'],
+                ['Анфарн', 'Anfarn', 'Бессмертие', 'Immortality'],
+                ['Гвир', 'Gwir', 'Правда', 'Truth'],
+                ['Калон', 'Calon', 'Сердце', 'Heart'],
+                ['Канур', 'Canwr', 'Певец', 'Singer'],
+                ['Копа', 'Copa', 'Вершина', 'Summit'],
+                ['Кофф', 'Coff', 'Память', 'Memory'],
+                ['Кохар', 'Cochar', 'Красный', 'Red'],
+                ['Криф', 'Kryff', 'Сильный', 'Strong'],
+                ['Маур', 'Maur', 'Великая', 'Great'],
+                ['Муггр', 'Muggr', 'Дым', 'Smoke'],
+                ['Рейхон', 'Reichon', 'Искра', 'Spark'],
+                ['Рювгар', 'Rhewgar', 'Мороз', 'Frost'],
+                ['Тангорн', 'Tangorn', 'Огонь', 'Fire'],
+                ['Тирн', 'Tyrn', 'Дом', 'Home'],
+                ['Харн', 'Harn', 'Железо', 'Iron'],
+                ['Хинав', 'Hynav', 'Древность', 'Antiquity'],
+                ['Эйра', 'Eira', 'Снег', 'Snow'],
+            ],
+        },
+    ],
+    general: [
+        {
+            id: 'world',
+            title: { ru: 'Мир', en: 'The World' },
+            words: [
+                ['Морская Реминисценция', 'Sea Reminiscence', 'Реминисценция, от лат. «воспоминание»: неявная цитата, мысленная отсылка.', 'Reminiscence comes from the Latin for “memory”: a hidden quote, a reference made in thought.'],
+                ['Великий Тягун', 'The Great Rip Current', 'Мощное течение вдоль берегов материков. Оно может сохраняться десятилетиями и отрезать сушу от океана.', 'A powerful current along the coasts of the continents. It can last for decades and cut the land off from the ocean.'],
+                ['Конфликт Суши и Воды', 'Conflict of Land and Sea'],
+                ['Подводный мир', 'Underwater World'],
+                ['Глубоководная виверна', 'Deep Sea Wyvern'],
+                ['Кретапарс', 'Cretapars'],
+            ],
+        },
+        {
+            id: 'places',
+            title: { ru: 'Места', en: 'Places' },
+            words: [
+                ['Дюны Темнокровных скатов', 'Dunes of the Dark-Cover Manta Ray', 'Здесь родители оставили яйцо Альтумара.', 'The place where Altumar’s parents left his egg.'],
+                ['Западный край Бездны виверн', 'The Western Edge of the Wyvern Abyss'],
+                ['Каменный поток', 'The Shingle Stream'],
+                ['Курган Веллер', 'The Mound of Veller'],
+                ['Лазурный оазис', 'The Azure Oasis'],
+                ['Лес Волнистой травы', 'The Forest of Waving Grass', 'Место рождения Вириди.', 'Viridi’s birthplace.'],
+                ['Лунное поле', 'The Moon Field'],
+                ['Перешеек «Близнецы»', 'The Isthmus “Twins”'],
+                ['Поле Кларамор', 'Claramor Field'],
+                ['Пролив Солёного языка', 'The Salty Tongue Strait'],
+                ['Шрамовое устье', 'Scarred Mouth'],
+            ],
+        },
+        {
+            id: 'nature',
+            title: { ru: 'Животные, растения и кораллы', en: 'Animals, Plants and Corals' },
+            words: [
+                ['Темно-покровный скат', 'Dark-Cover Manta Ray'],
+                ['Тенебрал', 'Tenebralis', '«Тёмнокрылый». Глубоководный зверь, похожий на огромного ската. Скрывается в темноте глубин и двигается бесшумно.', '“Dark-winged”. A deep sea beast that looks like a huge ray. It hides in the darkness of the depths and moves without a sound.'],
+                ['Светлый Сальвум', 'Light Salvum', 'Гибкие водоросли. Их сок останавливает кровотечения и обеззараживает раны.', 'Flexible seaweed. Its juice stops bleeding and disinfects wounds.'],
+                ['Фортиллия', 'Fortillia', 'Особо прочный коралл для строительства.', 'An especially strong coral used for building.'],
+                ['Карборр', 'Carborr', 'Чёрные кораллы, похожие на застывший уголь.', 'Black corals that look like hardened coal.'],
+                ['Оксирин', 'Oxyrin', 'Коралл настолько твёрдый, что его используют вместо металла.', 'A coral so hard that it is used instead of metal.'],
+            ],
+        },
+    ],
+};
