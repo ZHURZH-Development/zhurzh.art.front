@@ -12,14 +12,15 @@
 .content.contentOnCover {
     position: relative;
     isolation: isolate;
-    padding-top: clamp(180px, 34vw, 640px);
+    padding-top: calc(var(--header-height) + clamp(180px, 34vw, 640px));
 }
 
 /* Сама обложка. Её низ обрезается по высоте блока, поэтому плавно растворяем его в цвете фона — без шва */
 .content.contentOnCover::before {
     content: '';
     position: absolute;
-    inset: 0;
+    /* начинается сразу под шапкой сайта, чтобы шапка не закрывала верх картинки */
+    inset: var(--header-height) 0 0;
     z-index: -1;
     background: var(--hero-image) top center / 100% auto no-repeat;
     -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 98%);

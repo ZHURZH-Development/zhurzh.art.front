@@ -79,8 +79,9 @@ export default function ArticleNames() {
         <ArticleTemplate
             content={names}
             blocks={blocks}
-            // обложки пока нет: когда появится — добавить heroImage и взять фон по её нижнему пикселю
-            background="#1A2138"
+            // цвет нижнего края обложки, чтобы не было шва
+            background="#0B1F31"
+            heroImage="/images/article/names/cover.webp"
             // цвет и свечение — как у карточки статьи в списке
             titleColor="#E2D4C1"
             titleGlow="#0051FF"

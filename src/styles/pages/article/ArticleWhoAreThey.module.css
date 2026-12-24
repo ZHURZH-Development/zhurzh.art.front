@@ -4,6 +4,8 @@
     width: 100%;
     align-items: center;
     background-color: #0f2440;
+    /* заходит на 1px под блок с обложкой: иначе на стыке может просвечивать тонкая тёмная линия */
+    margin-top: -1px;
 }
 
 .container {
@@ -12,6 +14,7 @@
     align-items: center;
     width: 100%;
     min-height: 420px;
+    padding-top: var(--header-height);
     background-color: #0f2440;
     position: relative;
     isolation: isolate;
@@ -21,7 +24,8 @@
 .container::before {
     content: '';
     position: absolute;
-    inset: 0;
+    /* начинается сразу под шапкой сайта, чтобы шапка не закрывала верх картинки */
+    inset: var(--header-height) 0 0;
     z-index: -1;
     background: url('/images/article/whoAreThey/1.png') top center / 100% auto no-repeat;
     -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 98%);
